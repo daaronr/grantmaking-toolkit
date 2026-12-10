@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grantmaking Toolkit</title>
+<meta name="description" content="Calculators, benchmarks and sources for quick, transparent grant evaluation: cost-effectiveness with explicit adjustments, Monte Carlo, grant sizing, weighted factor models and meta-charity multipliers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an open grantmaker's bench
+   IDEA a control-room panel: every estimate shown as the chain of adjustments that shrinks it, each step explained
+   PICTURE the live adjustment waterfall from study effect to counterfactual effect, beside the cost-per-outcome readout
+   COLOUR steel panel, black ink, white fields, alarm red for the one figure that matters; night #16191c
+   TYPE Inter Tight 600 + Inter
+   LAYOUT tabs across the top; calculator inputs left, waterfall and readout right; stacks on phone */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f3,#16191c);--panel:light-dark(#d5dbe0,#22272b);--field:light-dark(#ffffff,#0f1214);--ink:light-dark(#0b0d0e,#eef1f3);--mute:light-dark(#4a535a,#a3adb5);--line:light-dark(#b7c0c7,#3a4248);--red:#e8251a;--ok:light-dark(#1f6f43,#5fd08f);--bar:light-dark(#0b0d0e,#eef1f3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}
+h2{font-size:22px;margin-bottom:6px}
+h3{font-size:16px;margin:14px 0 6px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header{padding-block:22px 6px}
+header p{margin:6px 0 0;color:var(--mute);max-width:78ch}
+.sign{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);margin-top:10px}
+.sign b{color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding-block:10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav a{padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:500;font-size:14px;background:var(--panel)}
+nav a[aria-current=true]{background:var(--ink);color:var(--bg)}
+section{padding-block:20px 40px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border-radius:10px;padding:16px}
+.lead{color:var(--mute);margin:0 0 12px;max-width:78ch}
+table{border-collapse:collapse;width:100%}
+th,td{padding:5px 6px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-weight:600;font-size:13px;color:var(--mute)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+#ceaTable{table-layout:fixed}
+#ceaTable th:first-child{width:36%}
+#wfmTable td,#wfmTable th{min-width:7em}
+#wfmTable td:first-child{min-width:14em}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:5px 7px;width:100%}
+input[type=number]{text-align:right;font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:2px solid var(--red);outline-offset:1px}
+button{font:inherit;font-weight:600;padding:9px 14px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;min-height:40px}
+button.ghost{background:transparent;color:var(--ink)}
+button:hover{opacity:.88}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.readout{font-family:"Inter Tight",sans-serif;font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1;color:var(--red);white-space:nowrap}
+.sub{color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--field);border-radius:8px;padding:10px}
+.kpi b{display:block;font-family:"Inter Tight";font-size:22px;white-space:nowrap}
+.kpi span{font-size:13px;color:var(--mute)}
+.wfrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 6.5em;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.wfbar{height:18px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}
+.wfbar i{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:3px}
+.wfrow.last .wfbar i{background:var(--red)}
+.fig{position:relative;min-height:220px;background:var(--field);border-radius:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,sans-serif;fill:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:8px}
+.tag{font-size:12px;padding:1px 6px;border-radius:4px;background:var(--field);border:1px solid var(--line);white-space:nowrap}
+pre{background:var(--field);border-radius:8px;padding:12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+ul{padding-left:20px;margin:6px 0}
+li{margin:3px 0}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--red);font-weight:600}
+.toast{font-size:13px;color:var(--ok)}
+[data-tip]{border-bottom:1px dotted var(--mute);cursor:help}
+#tipbox{position:fixed;z-index:50;max-width:min(360px,86vw);background:var(--ink);color:var(--bg);padding:9px 11px;border-radius:7px;font-size:13px;line-height:1.45;pointer-events:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+details.fold{background:var(--field);border-radius:8px;padding:8px 12px;margin-top:10px}
+details.fold summary{cursor:pointer;font-weight:600}
+details.fold[open] summary{margin-bottom:6px}
+.panel details.fold{background:var(--field)}
+footer{padding-block:20px 40px;color:var(--mute);font-size:13px;border-top:1px solid var(--line)}
+@media(max-width:700px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}nav a{white-space:nowrap;flex:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:5px 3px}.wfrow{grid-template-columns:minmax(0,8em) minmax(0,1fr) 5.5em}}
+@media(prefers-reduced-motion:no-preference){.wfbar i{transition:width .25s}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Grantmaking toolkit</h1>
+  <p>Calculators, benchmarks and sources for evaluating a grant quickly and transparently: cost-effectiveness with every adjustment explicit, Monte Carlo ranges, grant sizing, weighted factor models and meta-charity multipliers. Each calculator copies its result as a Markdown table.</p>
+  <div class="sign">
+    <span><b>Explanations:</b> <span data-tip="Like this. Hover, tab to, or tap any dotted-underlined text for a fuller explanation or the source behind a number.">dotted underlines</span> open notes and sources.</span>
+    <span><b>Comments:</b> select any text and click Annotate in the <a href="https://web.hypothes.is/">Hypothes.is</a> sidebar (top right). Public annotations are visible to everyone.</span>
+    <span><b>Spreadsheet version:</b> <a href="https://docs.google.com/spreadsheets/d/1LrFLNqiBxi9_19PfT9zY7oer6BjG4DS8IUdeDuCWQzE/edit">Google Sheet</a> (<a href="https://docs.google.com/spreadsheets/d/1LrFLNqiBxi9_19PfT9zY7oer6BjG4DS8IUdeDuCWQzE/copy">make a copy</a>) · <a href="grantmaking_templates.xlsx">Excel</a></span>
+  </div>
+  <details class="fold"><summary>How to use this page, and where it comes from</summary>
+    <ul>
+      <li>Every example uses stylised numbers chosen to illustrate the method, not real programme data. Replace them with your own.</li>
+      <li>Work left to right: the input table, then the readout and chart. Copy buttons put the result on your clipboard as a Markdown table for a memo or doc.</li>
+      <li>Benchmarks and sources are tagged: <span class="tag">read</span> means the source page was read when compiling (Dec 2026); <span class="tag">snippet</span> means only a search-result snippet was seen; <span class="tag">recalled</span> means recalled from the published literature without re-checking. Open the link before quoting a figure.</li>
+      <li>Built by David Reinstein (<a href="https://www.unjournal.org">The Unjournal</a>) with Claude Code, December 2026. The calculators, templates and wording are AI-assisted and checked by hand; corrections welcome via Hypothes.is.</li>
+    </ul>
+  </details>
+</header>
+<nav class="wrap" id="nav"></nav>
+
+<main class="wrap">
+
+<section id="cea">
+  <h2>Cost-effectiveness with adjustments</h2>
+  <p class="lead">Start from the study's effect, apply each adjustment explicitly, then compare with a benchmark. Pick an example or start blank.</p>
+  <div class="grid">
+    <div class="panel">
+      <div class="row" style="margin-top:0">
+        <label for="ceaPreset" class="sub">Example</label>
+        <select id="ceaPreset" style="width:auto;max-width:100%"></select>
+      </div>
+      <details class="fold" id="ceaWhy"><summary>Why these numbers</summary><p id="ceaWhyText"></p></details>
+      <div class="scroll" style="margin-top:10px">
+        <table id="ceaTable"><thead><tr><th>Input</th><th class="num">Pessimistic</th><th class="num">Base</th><th class="num">Optimistic</th></tr></thead><tbody></tbody></table>
+      </div>
+      <details class="fold"><summary>How the calculation works</summary>
+        <p>Counterfactual outcomes = units reached × study effect × internal validity × external validity × implementation × (1 − would happen anyway) × (1 − another funder covers).</p>
+        <p>Cost per outcome = cost attributed ÷ counterfactual outcomes. Times better than benchmark = benchmark ÷ cost per outcome. Break-even cost = benchmark × counterfactual outcomes.</p>
+        <p>Keep the adjustments separate rather than one overall discount, so a reader can see and dispute each one. Avoid applying the same discount twice (for example, a replication discount and a separate "publication bias" discount for the same concern).</p>
+      </details>
+    </div>
+    <div class="panel">
+      <div class="sub">Base case: cost per <span id="ceaUnit">outcome</span></div>
+      <div class="readout" id="ceaOut">–</div>
+      <div class="sub" id="ceaVs"></div>
+      <div class="kpis" id="ceaKpis"></div>
+      <h3>From study effect to your counterfactual effect (base case)</h3>
+      <div id="ceaWf"></div>
+      <div class="row"><button id="ceaCopy">Copy as Markdown table</button><span class="toast" id="ceaToast"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="mc" hidden>
+  <h2>Quick Monte Carlo</h2>
+  <p class="lead">Give each uncertain factor a 90% range. Factors are multiplied, then divided by cost. 20,000 draws.</p>
+  <div class="grid">
+    <div class="panel">
+      <div class="scroll"><table id="mcTable"><thead><tr><th>Factor</th><th class="num">5th pct</th><th class="num">95th pct</th></tr></thead><tbody></tbody></table></div>
+      <div class="row"><label class="sub" for="mcCost">Cost ($)</label><input id="mcCost" type="number" value="300000" style="width:9em"><label class="sub" for="mcBench"><span data-tip="The cost per outcome of a good alternative. The red line on the chart marks it, and the share of draws that beat it is reported.">Benchmark cost per outcome ($)</span></label><input id="mcBench" type="number" value="5500" style="width:8em"></div>
+      <div class="row"><button class="ghost" id="mcAdd">Add factor</button><button id="mcRun">Run</button></div>
+      <details class="fold"><summary>Method and cautions</summary>
+        <ul>
+          <li>Each range is read as the 5th and 95th percentiles of a lognormal distribution, so values must be positive and the median is the geometric mean of the two ends.</li>
+          <li>Factors are drawn independently. If two factors move together (for example, coverage and adherence), combine them into one row or the spread will be too narrow and the results too optimistic in some draws.</li>
+          <li>The example is the vaccination-reminder case from the cost-effectiveness tab, with ranges instead of point values.</li>
+          <li>Browser-based tools that do this with shareable models: <a href="https://www.squiggle-language.com/">Squiggle</a> and <a href="https://www.getguesstimate.com/">Guesstimate</a> (see Tools).</li>
+        </ul>
+      </details>
+    </div>
+    <div class="panel">
+      <div class="sub">Median cost per outcome</div>
+      <div class="readout" id="mcMed">–</div>
+      <div class="sub" id="mcCi"></div>
+      <div class="fig" id="mcFig" style="margin-top:12px"><svg id="mcSvg" role="img" aria-label="Histogram of simulated cost per outcome on a log scale"></svg></div>
+      <div class="row"><button id="mcCopy">Copy summary</button><span class="toast" id="mcToast"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="size" hidden>
+  <h2>Grant size, dependence and structure</h2>
+  <p class="lead">Your share of the grantee's budget sets the responsibility you take on and how you could exit later.</p>
+  <div class="grid">
+    <div class="panel">
+      <table><tbody>
+        <tr><td><span data-tip="Their total annual spending, from the budget they send or their latest accounts.">Grantee's annual budget ($)</span></td><td><input id="szBudget" type="number" value="400000"></td></tr>
+        <tr><td>Their ask ($)</td><td><input id="szAsk" type="number" value="250000"></td></tr>
+        <tr><td>Your offer ($)</td><td><input id="szOffer" type="number" value="120000"></td></tr>
+        <tr><td><span data-tip="Tranches let you pay part now and the rest on a milestone you can check. Smaller first tranches suit unproven teams.">Paid now (%)</span></td><td><input id="szNow" type="number" value="67"></td></tr>
+        <tr><td><span data-tip="A specific, checkable condition: a co-funder at 1:1, a data milestone, a hire made. Avoid vague milestones like 'good progress'.">Milestone that releases the rest</span></td><td><input id="szMile" value="1:1 match from new funders within 9 months"></td></tr>
+      </tbody></table>
+      <details class="fold"><summary>Where the bands come from</summary>
+        <p>The 20% and 50% dependence bands and the matching exit types follow Joey Savoie's <a href="https://measuredlife.substack.com/p/how-to-cut-your-funding-to-a-long">"How To Cut Your Funding To a Long Time Grantee"</a> (Measured Life, Jul 2026): a clean cut below 20%, a one-year exit grant at about half the previous amount between 20% and 50%, and a staged reduction or switch to a matching grant above 50%. Common funder practice is similar: Coefficient Giving's farm animal welfare team describes two-year standard grants and one-year exit grants (<a href="https://coefficientgiving.org/funds/farm-animal-welfare/the-farm-animal-welfare-grantee-experience/">grantee experience page</a>).</p>
+      </details>
+    </div>
+    <div class="panel">
+      <div class="sub">Your share of their budget</div>
+      <div class="readout" id="szShare">–</div>
+      <div class="kpis" id="szKpis"></div>
+      <h3>If you later exit</h3>
+      <p id="szExit"></p>
+      <div class="row"><button id="szCopy">Copy structure</button><span class="toast" id="szToast"></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="wfm" hidden>
+  <h2>Weighted factor model</h2>
+  <p class="lead">Score options 1–5 on each criterion. The sensitivity check moves 15 points of weight between your two heaviest criteria and reports whether the winner changes.</p>
+  <div class="panel scroll"><table id="wfmTable"></table></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="panel"><h3 style="margin-top:0">Totals</h3><div id="wfmBars"></div></div>
+    <div class="panel"><h3 style="margin-top:0">Sensitivity</h3><div id="wfmSens"></div>
+      <div class="row"><button id="wfmCopy">Copy table</button><button class="ghost" id="wfmAddOpt">Add option</button><button class="ghost" id="wfmAddCrit">Add criterion</button><span class="toast" id="wfmToast"></span></div>
+      <details class="fold"><summary>When a weighted factor model helps, and when it doesn't</summary>
+        <ul>
+          <li>It makes judgements explicit and comparable, and forces you to say why one criterion matters more than another.</li>
+          <li>It hides interactions (a big but intractable area scores like a small tractable one) and double-counts if two criteria measure the same thing, such as "neglectedness" and "room for funding".</li>
+          <li>If the top two options are close, or the winner flips under a reasonable change in weights, say the model doesn't decide and name the judgement that does.</li>
+          <li>The example options and scores are stylised, for a farmed-animal funder choosing a sub-area.</li>
+          <li>Weighted factor models of this kind are a standard tool in Charity Entrepreneurship / Ambitious Impact's research process (<a href="https://www.ambitiousimpact.com/">ambitiousimpact.com</a>).</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="meta" hidden>
+  <h2>Meta charities: multipliers and how they're evaluated</h2>
+  <p class="lead">For effective-giving organisations, incubators, talent programmes and other "meta" work: start from what's reported and strip out what would have happened anyway.</p>
+  <div class="grid">
+    <div class="panel"><table><tbody>
+      <tr><td>Organisation's annual cost ($)</td><td><input id="mtCost" type="number" value="200000"></td></tr>
+      <tr><td><span data-tip="Donations the organisation reports influencing in the year, as it counts them. Check whether this includes pledged future giving and whether other organisations count the same money.">Money reported as moved ($)</span></td><td><input id="mtMoved" type="number" value="2000000"></td></tr>
+      <tr><td><span data-tip="Share of that money that would not have been given to similarly effective places without the organisation. Often estimated from donor surveys, which tend to overstate influence.">Share that is counterfactual</span></td><td><input id="mtCf" type="number" step="0.05" value="0.5"></td></tr>
+      <tr><td><span data-tip="Share going to charities at the level of your benchmark (e.g. GiveWell top charities).">Share going to top-tier charities</span></td><td><input id="mtTop" type="number" step="0.05" value="0.75"></td></tr>
+      <tr><td><span data-tip="How much a dollar to the other recipients is worth relative to a top-tier dollar. Coefficient Giving says it discounts returns when money goes to charities less cost-effective than GiveWell's top charities.">Value of the rest, relative to top tier</span></td><td><input id="mtRest" type="number" step="0.05" value="0.5"></td></tr>
+      <tr><td><span data-tip="If another funder would have filled the gap, your grant's effect is smaller than the organisation's average multiplier suggests.">Share of your grant another funder would cover</span></td><td><input id="mtFung" type="number" step="0.05" value="0.3"></td></tr>
+    </tbody></table></div>
+    <div class="panel">
+      <div class="sub">Multiplier you can defend</div>
+      <div class="readout" id="mtOut">–</div>
+      <div class="sub" id="mtNote"></div>
+      <div class="fig" style="min-height:130px;margin-top:12px"><svg id="mtSvg" role="img" aria-label="Reported versus defensible multiplier against the marginal range"></svg></div>
+      <div class="row"><button id="mtCopy">Copy</button><span class="toast" id="mtToast"></span></div>
+    </div>
+  </div>
+  <h3 style="margin-top:22px">How meta charities are evaluated in practice</h3>
+  <div class="cols" id="metaCols"></div>
+</section>
+
+<section id="ev" hidden>
+  <h2>Long shots, discounting and lifetimes</h2>
+  <div class="cols">
+    <div class="panel">
+      <h3 style="margin-top:0">Expected value of a long shot</h3>
+      <table><tbody>
+        <tr><td>Probability it works</td><td><input id="evP" type="number" step="0.01" value="0.08"></td></tr>
+        <tr><td><span data-tip="Stylised example: shifting $30M a year of aid for 3 years to programmes three times as cost-effective, so the gain is 30M × (3 − 1) × 3 = $180M in 'baseline-aid dollars'.">Value if it works ($-equivalent)</span></td><td><input id="evV" type="number" value="180000000"></td></tr>
+        <tr><td><span data-tip="In a coalition, give yourself only your share of the credit. Summing everyone's full claims would count the same success several times.">Your share of the credit</span></td><td><input id="evC" type="number" step="0.05" value="0.25"></td></tr>
+        <tr><td>Cost ($)</td><td><input id="evK" type="number" value="400000"></td></tr>
+      </tbody></table>
+      <p><b id="evOut"></b></p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Present value of a stream</h3>
+      <table><tbody>
+        <tr><td>Benefit per year</td><td><input id="pvA" type="number" value="1"></td></tr>
+        <tr><td>Years</td><td><input id="pvN" type="number" value="65"></td></tr>
+        <tr><td>Discount rate (%)</td><td><input id="pvR" type="number" step="0.5" value="3"></td></tr>
+      </tbody></table>
+      <p><b id="pvOut"></b></p>
+      <p class="note"><span data-tip="GiveWell discounts benefits at 4% a year on log consumption. The Unjournal's evaluation of Rethink Priorities' review of that rate found this equals roughly 7% in levels, high relative to peers.">GiveWell uses 4%</span>; 3% is common in health economics.</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Retention to expected lifetime</h3>
+      <table><tbody>
+        <tr><td>Annual retention (share who continue)</td><td><input id="rtR" type="number" step="0.05" value="0.75"></td></tr>
+        <tr><td>Value per year ($)</td><td><input id="rtV" type="number" value="480"></td></tr>
+      </tbody></table>
+      <p><b id="rtOut"></b></p>
+      <p class="note">Lifetime = 1 ÷ (1 − retention), assuming a constant dropout rate. <span data-tip="Giving What We Can's impact evaluation (read Dec 2026): about 30% of 10% pledgers still record donations after five years.">Pledge retention is often lower than people assume.</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="bench" hidden>
+  <h2>Benchmarks</h2>
+  <p class="lead">Figures compiled in December 2026 for comparing estimates. Say "roughly" and name the source when you use one.</p>
+  <div class="scroll"><table id="benchTable"><thead><tr><th>Area</th><th>Figure</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="evid" hidden>
+  <h2>Discount evidence: what justifies each adjustment</h2>
+  <p class="lead">Published evidence behind the usual discounts. Rows tagged <span class="tag">recalled</span> are well-known papers recalled without re-checking; open the link before quoting a figure.</p>
+  <div class="scroll"><table id="evidTable"><thead><tr><th>Adjustment</th><th>Typical figure</th><th>Source</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section id="frame" hidden>
+  <h2>Frameworks and templates</h2>
+  <div class="cols" id="frameCols"></div>
+</section>
+
+<section id="tools" hidden>
+  <h2>Tools and models elsewhere</h2>
+  <p class="lead">Open, shareable tools for building and checking estimates. Each is maintained by someone else; descriptions are ours.</p>
+  <div class="cols" id="toolCols"></div>
+</section>
+
+<section id="mine" hidden>
+  <h2>Work by David Reinstein and The Unjournal</h2>
+  <p class="lead">Research, evaluations, models and writing referred to on this page.</p>
+  <div class="cols" id="mineCols"></div>
+</section>
+
+</main>
+<footer class="wrap">David Reinstein · <a href="https://www.unjournal.org">The Unjournal</a> · <a href="https://www.davidreinstein.org">davidreinstein.org</a> · Built with Claude Code, December 2026. Example numbers are stylised. Comments and corrections welcome through Hypothes.is.</footer>
+<div id="tipbox" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,d)=>{if(!isFinite(x))return'–';const a=Math.abs(x);if(d!==undefined)return x.toLocaleString('en-US',{maximumFractionDigits:d});if(a>=1e9)return(x/1e9).toFixed(2)+'B';if(a>=1e6)return(x/1e6).toFixed(2)+'M';if(a>=1e3)return Math.round(x).toLocaleString('en-US');if(a>=100)return x.toFixed(0);if(a>=1)return x.toFixed(2);if(a===0)return'0';return x.toPrecision(2)};
+const money=x=>isFinite(x)?'$'+fmt(x):'–';
+async function copy(text,toastId){try{await navigator.clipboard.writeText(text);$(toastId).textContent='Copied'}catch(e){$(toastId).textContent='Copy blocked: select the text below';const p=document.createElement('pre');p.textContent=text;$(toastId).after(p)}setTimeout(()=>{$(toastId).textContent=''},2500)}
+
+/* ---------- tooltips ---------- */
+const tip=$('tipbox');let tipEl=null;
+function showTip(el){tipEl=el;tip.textContent=el.dataset.tip;tip.hidden=false;const r=el.getBoundingClientRect();const tw=tip.offsetWidth,th=tip.offsetHeight;let x=Math.min(Math.max(8,r.left),innerWidth-tw-8);let y=r.bottom+6;if(y+th>innerHeight-8)y=Math.max(8,r.top-th-6);tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.hidden=true;tipEl=null}
+function tagTips(){document.querySelectorAll('[data-tip]:not([tabindex])').forEach(el=>el.setAttribute('tabindex','0'))}
+document.addEventListener('mouseover',e=>{const el=e.target.closest('[data-tip]');if(el)showTip(el)});
+document.addEventListener('mouseout',e=>{const el=e.target.closest('[data-tip]');if(el&&!el.contains(e.relatedTarget))hideTip()});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el)showTip(el)});
+document.addEventListener('focusout',hideTip);
+document.addEventListener('click',e=>{const el=e.target.closest('[data-tip]');if(el){tipEl===el&&!tip.hidden?hideTip():showTip(el)}else hideTip()});
+addEventListener('scroll',hideTip,{passive:true});
+const T=(text,t)=>`<span data-tip="${esc(t)}">${esc(text)}</span>`;
+const TAGS={read:'Source page read when compiling (Dec 2026).',snippet:'Seen only in a search-result snippet; verify on the source page before quoting.',recalled:'Recalled from the published literature without re-checking; verify before quoting.'};
+const tagHtml=t=>`<span class="tag" data-tip="${esc(TAGS[t])}">${t}</span>`;
+
+/* ---------- tabs ---------- */
+const TABS=[['cea','Cost-effectiveness'],['mc','Monte Carlo'],['size','Size & structure'],['wfm','Weighted factors'],['meta','Meta charities'],['ev','EV & discounting'],['bench','Benchmarks'],['evid','Discount evidence'],['frame','Frameworks'],['tools','Tools elsewhere'],['mine','Reinstein & The Unjournal']];
+$('nav').innerHTML=TABS.map(([id,l])=>`<a href="#${id}" data-t="${id}">${l}</a>`).join('');
+function show(){const h=location.hash.slice(1);const id=TABS.some(t=>t[0]===h)?h:'cea';TABS.forEach(([t])=>{$(t).hidden=t!==id});document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.dataset.t===id));hideTip();if(id==='mc')mcDraw();if(id==='meta')mtCalc()}
+addEventListener('hashchange',show);
+
+/* ---------- CEA ---------- */
+const CEA_ROWS=[
+ ['unit','Outcome name','text','What one unit of result is: a death averted, a hen-year improved, a dollar moved. Cost per outcome is reported in these units.'],
+ ['cost','Cost attributed to you ($)','n','Your grant, or your share of the programme cost. If you fund part of a programme, count the same share of its results.'],
+ ['reach','Units reached','n','People, animals, schools or campaigns the money reaches.'],
+ ['effect','Study effect per unit (outcomes)','n','The effect as published, per unit reached, in outcome units. Chain steps here, e.g. 6 percentage points more vaccinated × 0.004 deaths averted per extra vaccination = 0.00024 deaths averted per infant.'],
+ ['iv','Internal validity / replication (kept)','n','Share of the published effect you expect to be real. Large replication projects found replicated effects roughly half the original on average (Discount evidence tab). Keep less for small, uncontrolled or single studies; more for large preregistered or replicated ones.'],
+ ['ev','External validity / transfer (kept)','n','Share kept when moving to a new place, population, scale or implementer. Effects often shrink at scale or under government delivery (Bold et al. 2018; DellaVigna & Linos 2022).'],
+ ['im','Implementation, adherence (kept)','n','Coverage, adherence and delivery quality in this programme compared with the study.'],
+ ['cf','Would happen anyway (removed)','n','Share of the benefit that beneficiaries would have got without this programme: other providers, government, existing trends.'],
+ ['fu','Another funder covers (removed)','n','Share of your grant another funder would have covered if you had not. Your counterfactual impact is only the rest ("funging").'],
+ ['dpo','DALYs per outcome (0 to skip)','n','Converts outcomes to disability-adjusted life years. A young child\'s death averted is often counted as roughly 28–30 discounted life-years at 3% (65 years at 3% ≈ 28.5). Set 0 for non-health outcomes.'],
+ ['bench','Benchmark cost per outcome ($)','n','Cost per outcome of a good alternative use of the money, in the same units. Examples on the Benchmarks tab; 0 skips the comparison.']];
+const PRESETS={
+ 'SMS vaccination reminders':{unit:'death averted',cost:[300000,300000,300000],reach:[100000,100000,100000],effect:[0.00024,0.00024,0.00024],iv:[0.35,0.5,0.8],ev:[0.8,1,1],im:[0.9,1,1],cf:[0.3,0.2,0.1],fu:[0.2,0,0],dpo:[28.5,28.5,28.5],bench:[5500,5500,5500],
+  why:'Stylised. A single trial elsewhere found full vaccination rose 6 percentage points; we assume 0.004 deaths averted per extra fully vaccinated child. One trial in another country, so internal validity 0.35–0.8. Benchmark: about $5,500 per life saved (Against Malaria Foundation, GiveWell 2022–24 average; snippet).'},
+ 'Bednet-style health programme':{unit:'death averted',cost:[1000000,1000000,1000000],reach:[400000,400000,400000],effect:[0.0012,0.0012,0.0012],iv:[0.6,0.75,0.9],ev:[0.6,0.75,0.9],im:[0.8,0.9,0.95],cf:[0.3,0.2,0.1],fu:[0.3,0.1,0],dpo:[28.5,28.5,28.5],bench:[5500,5500,5500],
+  why:'Stylised, set to land near GiveWell\'s published range for top charities ($3,500–5,500 per life). Many trials, so a smaller internal-validity discount, but transfer to new settings still matters.'},
+ 'Teacher coaching (before-after study)':{unit:'pupil-SD of learning',cost:[180000,180000,180000],reach:[60000,60000,60000],effect:[0.25,0.25,0.25],iv:[0.2,0.4,0.6],ev:[0.6,0.8,1],im:[0.7,0.75,0.85],cf:[0.2,0.1,0],fu:[0.3,0.1,0],dpo:[0,0,0],bench:[0,0,0],
+  why:'Stylised. An organisation reports +0.25 standard deviations in literacy from its own before-and-after tests, with no comparison group; trials of similar programmes find 0.1–0.2 SD, so internal validity 0.2–0.6. A quarter of teachers dropped out (implementation 0.7–0.85). Scaling from 60 to 150 schools adds an external-validity discount. No benchmark set: compare with education cost-effectiveness studies before deciding.'},
+ 'Cage-free campaign':{unit:'hen-year improved',cost:[300000,300000,300000],reach:[2000000,2000000,2000000],effect:[3,5,8],iv:[0.3,0.4,0.5],ev:[0.5,0.6,0.8],im:[1,1,1],cf:[0.2,0,0],fu:[0.2,0,0],dpo:[0,0,0],bench:[0.11,0.11,0.11],
+  why:'Stylised. Five retailers sourcing eggs from 2 million hens. Effect = years the switch is brought forward (3, 5, 8). Here "internal validity" is the chance the campaign wins a commitment (0.3–0.5) and "external validity" is follow-through (0.5–0.8; Rethink Priorities assumed 48–84% for cage-free pledges). Benchmark $0.11 per hen-year is the low end of Šimčikas\'s 9–120 chicken-years per dollar (Rethink Priorities 2019, a past average).'},
+ 'Humane fish slaughter':{unit:'fish slaughtered more humanely',cost:[200000,200000,200000],reach:[100000000,100000000,100000000],effect:[1,1,1],iv:[0.3,0.5,0.7],ev:[0.5,0.7,0.9],im:[1,1,1],cf:[0.2,0.1,0],fu:[0.2,0,0],dpo:[0,0,0],bench:[0.0032,0.0032,0.0032],
+  why:'Stylised. Producers handling 50 million fish a year over two years (100 million). "Internal validity" here is the chance producers adopt stunning (0.3–0.7); "external validity" is whether stunning is done properly (0.5–0.9). Benchmark: Animal Charity Evaluators estimated roughly 309 fishes helped per dollar for one organisation\'s farmed-fish policy work (2025 review; snippet), about $0.0032 per fish. Units differ across estimates; compare with care.'},
+ 'Effective-giving campaign':{unit:'dollar moved',cost:[100000,100000,100000],reach:[20000,20000,20000],effect:[20,40,60],iv:[0.4,0.6,0.8],ev:[0.6,0.8,0.9],im:[1,1,1],cf:[0.6,0.5,0.3],fu:[0.2,0,0],dpo:[0,0,0],bench:[0.4,0.4,0.4],
+  why:'Stylised. A $100k campaign reaching 20,000 people; 1–3% start giving about $500 a year for four years, so $20–60 moved per person reached. "Internal validity" is how much of the giving the campaign can claim (attribution, 0.4–0.8); "external validity" is recipient quality relative to top charities (0.6–0.9); "would happen anyway" is giving that would have gone to similar charities regardless. Benchmark $0.40 per dollar moved = 2.5×, the top of the range Coefficient Giving treats as marginal (read).'},
+ 'Aid-policy advocacy (long shot)':{unit:'baseline-aid dollar improved',cost:[400000,400000,400000],reach:[1,1,1],effect:[180000000,180000000,180000000],iv:[0.04,0.08,0.15],ev:[0.15,0.25,0.4],im:[1,1,1],cf:[0.2,0.1,0],fu:[0.2,0,0],dpo:[0,0,0],bench:[0.2,0.2,0.2],
+  why:'Stylised. A campaign to shift $30M a year of aid for 3 years toward programmes three times as cost-effective: if it works, the gain is 30M × (3 − 1) × 3 = $180M in "baseline-aid dollars". "Internal validity" is the chance it works (4–15%); "external validity" is your share of credit in a coalition (15–40%). Benchmark of $0.20 per baseline-aid dollar is an assumption (at least 5 baseline-aid dollars per dollar, since average aid is far less cost-effective than top charities). No independent estimate of advocacy leverage was found; the well-known figures are self-reported.'},
+ 'Blank':{unit:'outcome',cost:[0,0,0],reach:[0,0,0],effect:[0,0,0],iv:[1,1,1],ev:[1,1,1],im:[1,1,1],cf:[0,0,0],fu:[0,0,0],dpo:[0,0,0],bench:[0,0,0],why:'Enter your own numbers. Adjustments default to 1 (kept) and 0 (removed).'}};
+$('ceaPreset').innerHTML=Object.keys(PRESETS).map(k=>`<option>${esc(k)}</option>`).join('');
+function ceaBuild(p){const P=PRESETS[p];$('ceaWhyText').textContent=P.why;$('ceaTable').tBodies[0].innerHTML=CEA_ROWS.map(([k,l,t,tp])=>{const lab=T(l,tp);if(t==='text')return `<tr><td>${lab}</td><td colspan="3"><input id="cea_${k}" value="${esc(P[k])}" aria-label="${esc(l)}"></td></tr>`;return `<tr><td>${lab}</td>${[0,1,2].map(i=>`<td><input id="cea_${k}_${i}" type="number" step="any" value="${P[k][i]}" aria-label="${esc(l)} ${['pessimistic','base','optimistic'][i]}"></td>`).join('')}</tr>`}).join('');tagTips();ceaCalc()}
+function ceaScen(i){const g=k=>parseFloat($(`cea_${k}_${i}`).value)||0;const s={};CEA_ROWS.forEach(([k,,t])=>{if(t!=='text')s[k]=g(k)});const a=s.reach*s.effect;s.steps=[['Study effect',a,'Units reached × study effect, as published.'],['After internal validity',a*s.iv,'Removes the share of the published effect you expect would not replicate.'],['After external validity',a*s.iv*s.ev,'Removes the share lost moving to this setting, scale or implementer.'],['After implementation',a*s.iv*s.ev*s.im,'Removes losses from coverage, adherence and delivery quality.'],['Minus would-happen-anyway',a*s.iv*s.ev*s.im*(1-s.cf),'Removes benefits beneficiaries would have got anyway.'],['Minus funging',a*s.iv*s.ev*s.im*(1-s.cf)*(1-s.fu),'Removes the share another funder would have paid for. This is your counterfactual impact.']];s.out=s.steps[5][1];s.cpo=s.cost/s.out;s.dalys=s.out*s.dpo;s.cpd=s.dalys>0?s.cost/s.dalys:NaN;s.ratio=s.bench>0?s.bench/s.cpo:NaN;return s}
+let ceaS=[];
+function ceaCalc(){ceaS=[0,1,2].map(ceaScen);const b=ceaS[1];const unit=$('cea_unit').value;$('ceaUnit').textContent=unit;$('ceaOut').textContent=money(b.cpo);
+ $('ceaVs').innerHTML=isFinite(b.ratio)?(b.ratio>=1?`<span class="ok">${fmt(b.ratio)}× better</span> than the benchmark of ${money(b.bench)}`:`<span class="bad">${fmt(1/b.ratio)}× worse</span> than the benchmark of ${money(b.bench)}`):'No benchmark set.';
+ const K=[['Pessimistic',money(ceaS[0].cpo),'Cost per outcome using the pessimistic column.'],['Optimistic',money(ceaS[2].cpo),'Cost per outcome using the optimistic column.'],['Outcomes (base)',fmt(b.out),'Counterfactual outcomes after every adjustment, base case.'],['$ per DALY (base)',isFinite(b.cpd)?money(b.cpd):'n/a','Cost per disability-adjusted life year, if DALYs per outcome is set. Coefficient Giving describes its bar as roughly $100 per healthy life-year.'],['Break-even cost',b.bench>0?money(b.bench*b.out):'–','The total cost at which this would just match the benchmark.']];
+ $('ceaKpis').innerHTML=K.map(([l,v,t])=>`<div class="kpi"><b>${v}</b><span data-tip="${esc(t)}">${l}</span></div>`).join('');
+ const mx=b.steps[0][1]||1;$('ceaWf').innerHTML=b.steps.map(([l,v,t],i)=>`<div class="wfrow${i===5?' last':''}"><span data-tip="${esc(t)}">${l}</span><span class="wfbar"><i style="width:${Math.max(0,Math.min(100,v/mx*100))}%"></i></span><span class="num" style="text-align:right">${fmt(v)}</span></div>`).join('');tagTips()}
+$('ceaPreset').onchange=e=>ceaBuild(e.target.value);
+$('ceaTable').addEventListener('input',ceaCalc);
+$('ceaCopy').onclick=()=>{const u=$('cea_unit').value;const L=['Pessimistic','Base','Optimistic'];const rows=[['Cost attributed','cost',money],['Units reached','reach',fmt],['Study effect per unit','effect',v=>fmt(v)],['Internal validity (kept)','iv',fmt],['External validity (kept)','ev',fmt],['Implementation (kept)','im',fmt],['Would happen anyway (removed)','cf',fmt],['Another funder covers (removed)','fu',fmt]];let t=`| | ${L.join(' | ')} |\n|---|---|---|---|\n`;rows.forEach(([l,k,f])=>{t+=`| ${l} | ${ceaS.map(s=>f(s[k])).join(' | ')} |\n`});t+=`| **Counterfactual ${u}s** | ${ceaS.map(s=>fmt(s.out)).join(' | ')} |\n| **Cost per ${u}** | ${ceaS.map(s=>money(s.cpo)).join(' | ')} |\n`;if(ceaS[1].dpo>0)t+=`| Cost per DALY | ${ceaS.map(s=>money(s.cpd)).join(' | ')} |\n`;if(ceaS[1].bench>0)t+=`| Benchmark cost per ${u} | ${ceaS.map(s=>money(s.bench)).join(' | ')} |\n`;copy(t,'ceaToast')};
+ceaBuild(Object.keys(PRESETS)[0]);
+
+/* ---------- Monte Carlo ---------- */
+let MCF=[['Units reached',90000,110000],['Extra share vaccinated',0.03,0.09],['Kept after validity discounts',0.3,0.8],['Deaths averted per extra vaccination',0.002,0.007],['Not counterfactual-anyway',0.7,0.9]];
+function mcRender(){$('mcTable').tBodies[0].innerHTML=MCF.map((f,i)=>`<tr><td><input data-i="${i}" data-k="0" value="${esc(f[0])}" aria-label="Factor name"></td><td><input data-i="${i}" data-k="1" type="number" step="any" value="${f[1]}" aria-label="5th percentile"></td><td><input data-i="${i}" data-k="2" type="number" step="any" value="${f[2]}" aria-label="95th percentile"></td></tr>`).join('')}
+$('mcTable').addEventListener('input',e=>{const t=e.target;const i=+t.dataset.i,k=+t.dataset.k;MCF[i][k]=k?parseFloat(t.value):t.value});
+$('mcAdd').onclick=()=>{MCF.push(['New factor',1,1]);mcRender()};
+function randn(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+let mcRes=null;
+function mcRun(){const cost=parseFloat($('mcCost').value)||0,bench=parseFloat($('mcBench').value)||0;const ps=MCF.filter(f=>f[1]>0&&f[2]>0).map(f=>{const a=Math.log(f[1]),b=Math.log(f[2]);return[(a+b)/2,Math.abs(b-a)/(2*1.645)]});const N=20000,out=new Float64Array(N);for(let n=0;n<N;n++){let p=1;for(const[m,s]of ps)p*=Math.exp(m+s*randn());out[n]=cost/p}const so=Array.from(out).sort((a,b)=>a-b);const q=x=>so[Math.min(N-1,Math.floor(x*N))];const beat=bench>0?so.filter(v=>v<=bench).length/N:NaN;mcRes={med:q(.5),lo:q(.05),hi:q(.95),beat,so,bench};$('mcMed').textContent=money(mcRes.med);$('mcCi').innerHTML=`90% interval ${money(mcRes.lo)} to ${money(mcRes.hi)}${isFinite(beat)?`; <b>${Math.round(beat*100)}%</b> of draws beat ${money(bench)}`:''}`;mcDraw()}
+function mcDraw(){const s=$('mcSvg');if(!mcRes)return;const W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=x=>Math.log10(x);const v=mcRes.so.filter(x=>x>0&&isFinite(x));if(!v.length)return;const lo=L(v[Math.floor(v.length*.01)]),hi=L(v[Math.floor(v.length*.99)]);if(!(hi>lo))return;const B=30,bins=new Array(B).fill(0);v.forEach(x=>{const k=Math.floor((L(x)-lo)/(hi-lo)*B);if(k>=0&&k<B)bins[k]++});const m=Math.max(...bins),pl=10,pr=10,pt=12,pb=34,w=(W-pl-pr)/B;let g=bins.map((c,i)=>`<rect x="${pl+i*w+1}" y="${pt+(H-pt-pb)*(1-c/m)}" width="${Math.max(1,w-2)}" height="${(H-pt-pb)*c/m}" fill="var(--bar)" opacity=".85"/>`).join('');const X=x=>pl+(L(x)-lo)/(hi-lo)*(W-pl-pr);if(mcRes.bench>0&&L(mcRes.bench)>lo&&L(mcRes.bench)<hi){const bx=X(mcRes.bench);g+=`<line x1="${bx}" x2="${bx}" y1="${pt}" y2="${H-pb}" stroke="var(--red)" stroke-width="2"/><text x="${Math.min(bx+4,W-90)}" y="${pt+12}" fill="var(--red)">benchmark</text>`}const ticks=[0,.5,1].map(t=>10**(lo+t*(hi-lo)));g+=ticks.map(t=>`<text x="${Math.min(Math.max(X(t),30),W-40)}" y="${H-12}" text-anchor="middle">${money(t)}</text>`).join('');s.innerHTML=g}
+const mcRo=new ResizeObserver(mcDraw);mcRo.observe($('mcFig'));
+$('mcRun').onclick=mcRun;
+$('mcCopy').onclick=()=>{if(!mcRes)return;let t=`Monte Carlo (20,000 draws; each factor lognormal from its 90% range; factors independent):\n\n| Factor | 5th pct | 95th pct |\n|---|---|---|\n`;MCF.forEach(f=>{t+=`| ${f[0]} | ${f[1]} | ${f[2]} |\n`});t+=`\nCost ${money(parseFloat($('mcCost').value))}. Median cost per outcome ${money(mcRes.med)} (90% interval ${money(mcRes.lo)}–${money(mcRes.hi)}).`;if(isFinite(mcRes.beat))t+=` ${Math.round(mcRes.beat*100)}% of draws beat the ${money(mcRes.bench)} benchmark.`;copy(t,'mcToast')};
+mcRender();mcRun();
+
+/* ---------- Sizing ---------- */
+function szCalc(){const B=+$('szBudget').value,A=+$('szAsk').value,O=+$('szOffer').value,N=+$('szNow').value/100;const sh=O/B,shA=A/B;$('szShare').textContent=isFinite(sh)?Math.round(sh*100)+'%':'–';const band=sh<.2?'under 20%':sh<=.5?'20–50%':'over 50%';
+ $('szKpis').innerHTML=[['Band',band,'Dependence band from Joey Savoie\'s exit rules (see "Where the bands come from").'],['At the full ask',isFinite(shA)?Math.round(shA*100)+'%':'–','Your share if you gave everything they asked for.'],['Months of their budget',isFinite(O/(B/12))?fmt(O/(B/12)):'–','How many months of their current spending your grant covers.'],['Now',money(O*N),'First tranche.'],['On milestone',money(O*(1-N)),'Released when the milestone is met.']].map(([l,v,t])=>`<div class="kpi"><b>${v}</b><span data-tip="${esc(t)}">${l}</span></div>`).join('');tagTips();
+ $('szExit').textContent=sh<.2?'A clean cut is acceptable (funded once, or under 20% of their budget).':sh<=.5?'Exit grant: about 50% of the last grant for one year.':'Staged reduction (e.g. 50%, then 50% again) or convert half to a match. Consider offering less now to avoid this.'}
+['szBudget','szAsk','szOffer','szNow','szMile'].forEach(id=>$(id).addEventListener('input',szCalc));
+$('szCopy').onclick=()=>{const B=+$('szBudget').value,O=+$('szOffer').value,N=+$('szNow').value/100;copy(`**Structure:** ${money(O)} (${Math.round(O/B*100)}% of their ${money(B)} budget; ${fmt(O/(B/12))} months of spending). ${money(O*N)} now; ${money(O*(1-N))} when: ${$('szMile').value}. Their ask was ${money(+$('szAsk').value)}.`,'szToast')};
+szCalc();
+
+/* ---------- WFM ---------- */
+let W={crit:[['Scale',25],['Tractability and evidence',25],['Neglectedness',20],['Pipeline of fundable opportunities',20],['Fit and learning value',10]],opts:[['Cage-free follow-through, Latin America',[3,4,3,4,3]],['Farmed fish welfare, Southeast Asia',[5,2,5,2,3]],['Shrimp stunning, Asia and Latin America',[5,3,4,2,3]],['Broiler campaigns, Europe',[4,3,2,4,3]]]};
+const tot=(o,w)=>o[1].reduce((a,s,i)=>a+s*(w[i]||0),0)/w.reduce((a,b)=>a+b,0);
+function wfmRender(){$('wfmTable').innerHTML=`<thead><tr><th>Option</th>${W.crit.map((c,j)=>`<th><input data-c="${j}" data-k="n" value="${esc(c[0])}" aria-label="Criterion name"><input data-c="${j}" data-k="w" type="number" value="${c[1]}" aria-label="Weight" style="margin-top:4px"></th>`).join('')}<th class="num">Total</th></tr></thead><tbody>${W.opts.map((o,i)=>`<tr><td><input data-o="${i}" data-k="n" value="${esc(o[0])}" aria-label="Option name"></td>${W.crit.map((c,j)=>`<td><input data-o="${i}" data-j="${j}" type="number" min="1" max="5" value="${o[1][j]??3}" aria-label="Score"></td>`).join('')}<td class="num" id="wt${i}"></td></tr>`).join('')}</tbody>`;wfmCalc()}
+function wfmCalc(){const w=W.crit.map(c=>c[1]);const ts=W.opts.map(o=>tot(o,w));W.opts.forEach((o,i)=>{$('wt'+i).textContent=ts[i].toFixed(2)});const mx=Math.max(...ts);$('wfmBars').innerHTML=W.opts.map((o,i)=>`<div class="wfrow${ts[i]===mx?' last':''}"><span>${esc(o[0])}</span><span class="wfbar"><i style="width:${(ts[i]-1)/4*100}%"></i></span><span class="num" style="text-align:right">${ts[i].toFixed(2)}</span></div>`).join('')+`<p class="note">Weights sum to ${w.reduce((a,b)=>a+b,0)}. Bars run from 1 to 5.</p>`;
+ const ord=w.map((x,i)=>[x,i]).sort((a,b)=>b[0]-a[0]);const winner=ts.indexOf(mx);let html='';if(ord.length>1){const[a,b]=[ord[0][1],ord[1][1]];const test=(from,to)=>{const w2=w.slice();const d=Math.min(15,w2[from]);w2[from]-=d;w2[to]+=d;const t2=W.opts.map(o=>tot(o,w2));const m2=Math.max(...t2);return[W.opts[t2.indexOf(m2)][0],t2.indexOf(m2)===winner]};const r1=test(a,b),r2=test(b,a);html=`<p>Base winner: <b>${esc(W.opts[winner][0])}</b>.</p><ul><li>15 points from ${esc(W.crit[a][0])} to ${esc(W.crit[b][0])}: ${esc(r1[0])} ${r1[1]?'<span class="ok">(same)</span>':'<span class="bad">(changes)</span>'}</li><li>15 points from ${esc(W.crit[b][0])} to ${esc(W.crit[a][0])}: ${esc(r2[0])} ${r2[1]?'<span class="ok">(same)</span>':'<span class="bad">(changes)</span>'}</li></ul>`;const gap=ts.slice().sort((x,y)=>y-x);if(gap.length>1&&gap[0]-gap[1]<0.15)html+=`<p class="bad">The top two are within 0.15: the model doesn't decide this.</p>`}$('wfmSens').innerHTML=html}
+$('wfmTable').addEventListener('input',e=>{const t=e.target;if(t.dataset.c!==undefined){const j=+t.dataset.c;if(t.dataset.k==='n')W.crit[j][0]=t.value;else W.crit[j][1]=parseFloat(t.value)||0}else if(t.dataset.o!==undefined){const i=+t.dataset.o;if(t.dataset.k==='n')W.opts[i][0]=t.value;else W.opts[i][1][+t.dataset.j]=parseFloat(t.value)||0}wfmCalc()});
+$('wfmAddOpt').onclick=()=>{W.opts.push(['New option',W.crit.map(()=>3)]);wfmRender()};
+$('wfmAddCrit').onclick=()=>{W.crit.push(['New criterion',10]);W.opts.forEach(o=>o[1].push(3));wfmRender()};
+$('wfmCopy').onclick=()=>{const w=W.crit.map(c=>c[1]);let t=`| Option | ${W.crit.map(c=>`${c[0]} (${c[1]})`).join(' | ')} | Total |\n|---|${W.crit.map(()=>'---').join('|')}|---|\n`;W.opts.forEach(o=>{t+=`| ${o[0]} | ${o[1].join(' | ')} | ${tot(o,w).toFixed(2)} |\n`});t+=`\n${$('wfmSens').innerText}`;copy(t,'wfmToast')};
+wfmRender();
+
+/* ---------- Meta multiplier ---------- */
+function mtCalc(){const c=+$('mtCost').value,m=+$('mtMoved').value,cf=+$('mtCf').value,tp=+$('mtTop').value,rs=+$('mtRest').value,fu=+$('mtFung').value;const raw=m/c,adj=m*cf*(tp+(1-tp)*rs)/c,fin=adj*(1-fu);$('mtOut').textContent=fmt(fin)+'×';$('mtNote').textContent=`Reported ${fmt(raw)}×; after counterfactual and recipient quality ${fmt(adj)}×; after funging ${fmt(fin)}×.`;const s=$('mtSvg'),Wd=s.clientWidth,H=s.clientHeight;if(!Wd)return;const mx=Math.max(raw,8)*1.05,X=v=>12+v/mx*(Wd-24);let g=`<rect x="${X(1.5)}" y="12" width="${X(2.5)-X(1.5)}" height="${H-40}" fill="var(--line)"/><text x="${X(1.5)}" y="${H-10}">marginal 1.5–2.5×</text>`;[['reported',raw],['defensible',fin]].forEach(([l,v],i)=>{const y=34+i*36;g+=`<line x1="${X(0)}" x2="${X(v)}" y1="${y}" y2="${y}" stroke="${i?'var(--red)':'var(--bar)'}" stroke-width="10"/><text x="${X(0)}" y="${y-9}">${l} ${fmt(v)}×</text>`});s.innerHTML=g}
+['mtCost','mtMoved','mtCf','mtTop','mtRest','mtFung'].forEach(id=>$(id).addEventListener('input',mtCalc));
+const mtRo=new ResizeObserver(mtCalc);mtRo.observe($('mtSvg').parentNode);
+$('mtCopy').onclick=()=>copy(`Multiplier: ${$('mtNote').textContent} Inputs: cost ${money(+$('mtCost').value)}, reported moved ${money(+$('mtMoved').value)}, counterfactual share ${$('mtCf').value}, top-tier share ${$('mtTop').value} (rest valued at ${$('mtRest').value}), funging ${$('mtFung').value}.`,'mtToast');
+const META=[
+ ['Effective-giving organisations',[
+  ['Giving What We Can reports a 7× multiplier for 2025 ($16M of counterfactual giving for $2.3M of costs), 6× for 2023–24 and 30× for 2020–22; it values a 10% pledge at about $15,000 counterfactually after discounts (about $100,000 undiscounted), and about 30% of pledgers still record donations after five years.','read','https://www.givingwhatwecan.org/impact'],
+  ['Coefficient Giving\'s effective-giving portfolio moved about $300M in 2025 at a weighted return of about 5–6×; its 2025 request for proposals funded 11 of about 40 applicants ($1.57M) at an expected 4.3×. It treats 1.5–2.5× as marginal and discounts money that goes to charities less cost-effective than GiveWell\'s top charities.','read','https://coefficientgiving.org/research/reflecting-on-our-recent-effective-giving-rfp/'],
+  ['Self-reported multipliers run much higher: Effektiv Spenden has reported about 41–56× for 2019–22.','snippet','https://forum.effectivealtruism.org/posts/wtjFne8WdcLJTpyWm/effektiv-spenden-s-impact-evaluation-2019-2023-exec-summary'],
+  ['Money moved across the effective-giving ecosystem rose from about $1.2B (2024) to $2B (2025), about 80% through Coefficient Giving and GiveWell; 70+ organisations, most with under five staff. The same memo notes that no impact-focused evaluator exists for meta charities.','read','https://forum.effectivealtruism.org/posts/T7CKswFYSgjePAwZh/updates-on-the-effective-giving-ecosystem-2026']]],
+ ['Incubators and talent',[
+  ['Ambitious Impact (formerly Charity Entrepreneurship) has launched 60+ organisations that have raised $107M+; seed grants are about $150–190k, and about a quarter of incubated charities close within two years.','read','https://coefficientgiving.org/research/how-one-incubator-has-helped-launch-50-high-impact-nonprofits/'],
+  ['High Impact Professionals reported 50+ career transitions in 2025 with 1.6 staff and claims 16×; 80,000 Hours spent about $10.4M in 2024 and publishes no recent cost per plan change.','read','https://forum.effectivealtruism.org/posts/HGPSfH28Bh9ARvJqD/high-impact-professionals-2025-report'],
+  ['An external review of Animal Advocacy Careers estimated about $2.6 of value per $1.','snippet','https://forum.effectivealtruism.org/posts/c2q4EetRFKqAzzxQt/charity-evaluation-animal-advocacy-careers']]],
+ ['Funders of meta work',[
+  ['Meta Charity Funders (a funding circle): about $363k across 10 grants in December 2024 and about $530k across 8 in spring 2025; it suggests under $50k for new teams.','read','https://forum.effectivealtruism.org/posts/EvQsZdxv5undmAMGx/what-meta-charity-funders-funded-in-spring-2025-fourth-round'],
+  ['EA Infrastructure Fund: about $2.4M across 34 grants in 2025 to November.','read','https://forum.effectivealtruism.org/posts/vzRN2uKAZaKriTWR2/marginal-funding-at-eaif'],
+  ['Research evaluation is also meta work: The Unjournal commissions public expert evaluations of research that funders rely on.','read','https://www.unjournal.org']]],
+ ['What to watch for',[
+  ['Double counting: several organisations may each claim the same donor or donation. Ask how attribution is split.','judgement',''],
+  ['Average versus marginal: a strong historical multiplier says little about the next dollar if growth is slowing or the best donors are already reached.','judgement',''],
+  ['Self-reported counterfactuals: donor surveys tend to overstate influence; look for comparison groups or conservative assumptions.','judgement',''],
+  ['Time and attrition: pledged future giving needs discounting for dropout and delay (see the retention tool).','judgement',''],
+  ['Recipient quality: money moved to weaker charities should count for less.','judgement','']]]];
+$('metaCols').innerHTML=META.map(([h,items])=>`<details class="fold" open><summary>${esc(h)}</summary><ul>${items.map(([t,tag,u])=>`<li>${esc(t)} ${tag==='judgement'?'<span class="tag" data-tip="Our judgement, not a sourced figure.">judgement</span>':`${tagHtml(tag)} <a href="${esc(u)}">source</a>`}</li>`).join('')}</ul></details>`).join('');
+
+/* ---------- EV, PV, retention ---------- */
+function evCalc(){const p=+$('evP').value,v=+$('evV').value,c=+$('evC').value,k=+$('evK').value;const e=p*v*c;$('evOut').textContent=`Expected value ${money(e)}; ${fmt(e/k)} per dollar.`;const A=+$('pvA').value,n=+$('pvN').value,r=+$('pvR').value/100;const pv=r?A*(1-(1+r)**-n)/r:A*n;$('pvOut').textContent=`Present value ${fmt(pv)} (vs ${fmt(A*n)} undiscounted).`;const R=+$('rtR').value,V=+$('rtV').value;const life=R<1?1/(1-R):Infinity;$('rtOut').textContent=`Expected lifetime ${fmt(life)} years; value ${money(life*V)} undiscounted.`}
+['evP','evV','evC','evK','pvA','pvN','pvR','rtR','rtV'].forEach(id=>$(id).addEventListener('input',evCalc));evCalc();
+
+/* ---------- Benchmarks ---------- */
+const BENCH=[
+['All','GiveWell funding bar: 6× its benchmark (was 8× earlier in 2026); GiveDirectly cash now rated about 3–4× that benchmark','snippet','https://www.givewell.org/node/2376'],
+['All','Coefficient Giving\'s bar is about 1,000×, which it describes as a year of healthy life for about $100 (halved from about 2,000×)','read','https://coefficientgiving.org/research/increasing-our-2026-allocation-to-givewells-recommendations-to-1-billion/'],
+['Global health','Cost per life saved (GiveWell averages, 2022–24 grants): Helen Keller vitamin A $3,500; Malaria Consortium $4,000; New Incentives $4,500; Against Malaria Foundation $5,500','snippet','https://www.givewell.org/node/3505'],
+['Global health','GiveWell moral weights: doubling consumption for a year = 1; an under-5 malaria death averted = 116; a year lived with disability averted = 2.3','read','https://www.givewell.org/node/4196'],
+['Global health','About $7 to protect a child with seasonal malaria chemoprevention; about $6 per bednet','snippet','https://www.givewell.org/node/3505'],
+['Global health','GiveWell directed about $427M in 2025; Coefficient Giving raised its 2026 allocation to GiveWell\'s recommendations to $1B (one-off)','read','https://coefficientgiving.org/research/increasing-our-2026-allocation-to-givewells-recommendations-to-1-billion/'],
+['Global health','Average US global health aid: about $3,457 per life saved (Center for Global Development)','read','https://www.cgdev.org/blog/update-lives-lost-usaid-cuts'],
+['Aid policy','Official development assistance $174B in 2025, down 23% in real terms; US $29B (down 57%); a further ~6% fall projected for 2026','read','https://www.oecd.org/en/about/news/press-releases/2026/04/international-aid-fell-sharply-in-2025-says-oecd.html'],
+['Aid policy','Development assistance for health about $39B in 2025, down 21%','snippet','https://www.eurekalert.org/news-releases/1091210'],
+['Aid policy','Coefficient Giving\'s Global Aid Policy fund: 80+ grants, $40M+; 2026 grants about $70k–$4M','read','https://coefficientgiving.org/funds/global-aid-policy/'],
+['Animals','80B+ land animals slaughtered a year (about 70B chickens); farmed fish about 124B (78–171B); farmed shrimp about 440B; about 8B laying hens','read','https://ourworldindata.org/animal-welfare'],
+['Animals','Corporate campaigns: 9–120 chicken-years affected per dollar (Šimčikas, Rethink Priorities 2019; a past average; assumed follow-through 48–84% cage-free, about 24% broiler)','read','https://rethinkpriorities.org/research-area/corporate-campaigns-affect-9-to-120-years-of-chicken-life-per-dollar-spent'],
+['Animals','The Humane League: about 2 hens spared per dollar (its own estimate)','read','https://thehumaneleague.org/article/fifty-cents-to-spare-a-hen'],
+['Animals','92% of cage-free pledges due by 2024 fulfilled; 45.7% of US hens cage-free (mid-2025)','read','https://thehumaneleague.org/article/2025-cage-free-fulfillment-report'],
+['Animals','Moving a hen from a cage to an aviary averts at least 275 hours of disabling pain (Welfare Footprint Project)','read','https://welfarefootprint.org/laying-hens/'],
+['Animals','Welfare-range medians (human = 1): chicken 0.33, salmon 0.056, shrimp 0.031; the authors call them placeholders','read','https://rethinkpriorities.org/research-area/welfare-range-estimates/'],
+['Animals','Farmed-animal movement spending about $260M a year; 94% by North American and European organisations; Africa 1–3%; farmed fish about $4M','read','https://straydoginstitute.org/state-of-the-movement-2024'],
+['Animals','EA Animal Welfare Fund: over $5M granted in 2025, aiming for $20M+ a year; average grant about $100k','read','https://forum.effectivealtruism.org/posts/Gwss96MkMFawzoZKe/awf-s-plan-to-deploy-usd20m-to-scale-impact-for-billions-of'],
+['Meta','See the Meta charities tab for multipliers and funders','read','https://forum.effectivealtruism.org/posts/T7CKswFYSgjePAwZh/updates-on-the-effective-giving-ecosystem-2026'],
+['Grant practice','Coefficient Giving farm animal welfare: two-year standard grants; decisions within about three months; "experimental" grants capped at $300k','read','https://coefficientgiving.org/funds/farm-animal-welfare/the-farm-animal-welfare-grantee-experience/'],
+['Grant practice','Typical grant sizes: Meta Charity Funders $36–66k; EA Infrastructure Fund $35–70k; EA Animal Welfare Fund about $100k; Ambitious Impact seed $150–190k; Coefficient Giving aid policy about $0.5M','read','https://www.ambitiousimpact.com/'],
+['Grant practice','Nonprofit operating reserves: 3–6 months is the common norm','snippet','https://learning.candid.org/resources/knowledge-base/operating-reserves/']];
+$('benchTable').tBodies[0].innerHTML=BENCH.map(([t,f,tag,u])=>`<tr><td>${esc(t)}</td><td>${esc(f)} ${tagHtml(tag)}</td><td><a href="${esc(u)}">${esc(new URL(u).hostname.replace('www.',''))}</a></td></tr>`).join('');
+
+/* ---------- Evidence ---------- */
+const EVID=[
+['Replication (psychology)','About 36% of 100 replications significant; replication effects about half the original on average','Open Science Collaboration, Science 2015','recalled','https://doi.org/10.1126/science.aac4716'],
+['Replication (experimental economics)','11 of 18 replicated; replication effects about two-thirds of original','Camerer et al., Science 2016','recalled','https://doi.org/10.1126/science.aaf0918'],
+['Replication (social science in Nature and Science)','13 of 21 replicated; effects about half of original on average','Camerer et al., Nature Human Behaviour 2018','recalled','https://doi.org/10.1038/s41562-018-0399-z'],
+['Exaggeration in economics','Median statistical power about 18%; most reported effects exaggerated, typically about twofold','Ioannidis, Stanley & Doucouliagos, Economic Journal 2017','recalled','https://doi.org/10.1111/ecoj.12461'],
+['A default for one published study','Keep roughly half the effect; less for small, noisy, single-site or uncontrolled studies; more for large, preregistered or replicated ones','Judgement drawn from the rows above','judgement','https://doi.org/10.1038/s41562-018-0399-z'],
+['Scale-up and implementer','Nudge-unit trials averaged about 1.4 percentage points versus about 8.7 in academic journals for similar interventions','DellaVigna & Linos, Econometrica 2022','recalled','https://doi.org/10.3982/ECTA18709'],
+['Government versus NGO delivery','A contract-teacher programme raised test scores when an NGO ran it, with no effect when government ran it','Bold et al., Journal of Public Economics 2018','recalled','https://doi.org/10.1016/j.jpubeco.2018.07.006'],
+['Transfer to new settings','Impact-evaluation results vary widely across settings; predictions for a new site are much less precise than any single study suggests','Vivalt, Journal of the European Economic Association 2020','recalled','https://doi.org/10.1093/jeea/jvaa019'],
+['Persistence','Effects of many education interventions fade substantially within a few years','Bailey et al., Psychological Science in the Public Interest 2020','recalled','https://doi.org/10.1177/1529100620915848'],
+['Shrinking noisy estimates','Combine an estimate with a prior; the noisier the estimate, the more it should move toward the prior','Karnofsky, GiveWell blog 2011','recalled','https://blog.givewell.org/2011/08/18/why-we-cant-take-expected-value-estimates-literally-even-when-theyre-unbiased/'],
+['How GiveWell does it','Explicit internal- and external-validity adjustments, plus adjustments for leverage and funging, in each cost-effectiveness model','GiveWell, How we produce impact estimates','read','https://www.givewell.org/impact-estimates'],
+['Corporate pledges (animals)','Assumed follow-through 48–84% for cage-free and about 24% for broiler pledges; 92% of cage-free pledges due by 2024 met','Šimčikas, Rethink Priorities 2019; The Humane League 2025','read','https://rethinkpriorities.org/research-area/corporate-campaigns-affect-9-to-120-years-of-chicken-life-per-dollar-spent'],
+['Pledge attrition (meta)','About 30% of 10% pledgers still record donations after five years','Giving What We Can impact evaluation','read','https://www.givingwhatwecan.org/impact']];
+$('evidTable').tBodies[0].innerHTML=EVID.map(([a,f,src,tag,u])=>`<tr><td>${esc(a)}</td><td>${esc(f)} ${tag==='judgement'?'<span class="tag" data-tip="Our judgement, not a sourced figure.">judgement</span>':tagHtml(tag)}</td><td><a href="${esc(u)}">${esc(src)}</a></td></tr>`).join('');
+
+/* ---------- Frameworks ---------- */
+const FRAME=[
+['Eight questions a recommendation should answer',['What exactly would the money buy?','Why would that cause the outcome? Where is the weakest link?','How strong is the evidence, and does it transfer?','Rough cost-effectiveness against a stated benchmark?','Why this team? Track record, speed, candour about problems?','Why has no one else funded it? Who would if you didn\'t?','How much, in what form, and what share of their budget?','What would make you stop, and how would you exit?'],'Checklist assembled for this page',''],
+['Six funding mechanisms',['Seeding: early money; one ~$60k seed grant was judged worth at least ten times a later donation','Organisation-shaping grants: fund a key hire; test whether the grantee would recognise the gap','Sideline donors and funding circles: about 1:1 co-funding is typical, up to 1:5','Psychological grants: a backstop (a $100k backstop called about 20% of the time)','Regranting: split a pot among several regranters','Active grantmaking: requests for proposals, prizes, recruiting founders'],'Joey Savoie, "How to Double Your Impact by Changing the How, Not the What" (Measured Life, Apr 2026)','https://measuredlife.substack.com/p/how-to-double-your-impact-by-changing'],
+['Cutting a grantee',['Rank grantees in thirds: more for the top, steady for the middle, mostly cut the bottom','Clean cut: funded once, or under 20% of their budget','Exit grant: about 50% for a year at 20–50% dependence','Staged reduction, or switch half to a match, above 50%','Decide before the call; keep it short; don\'t reverse under pressure'],'Joey Savoie, "How To Cut Your Funding To a Long Time Grantee" (Measured Life, Jul 2026)','https://measuredlife.substack.com/p/how-to-cut-your-funding-to-a-long'],
+['When grantmaker time is the bottleneck',['Diligence roughly proportional to the square root of grant size: $5M vs $50k is 100× the money for about 10× the time','Bigger, longer or recurring grants, unless over 75% of the field\'s money is already in big grants','"Get-to-know-you" grants before deep vetting','Ask whether your best grantees could absorb more than they asked','Use AI to extract the single top crux from each pending grant'],'Joey Savoie, "When Senior Grantmaker Time Is the Bottleneck" (Measured Life, Aug 2026)','https://measuredlife.substack.com/p/when-senior-grantmaker-time-is-the'],
+['Coordinating with other funders',['State what you assume other funders will do','The obvious best project is the one most likely to be over-funded','Options: call them, offer a match, fund the gap after others commit, join a funding circle','Say what changes if your assumption is wrong'],'Exercises from Charity Entrepreneurship\'s 2022 foundation programme','https://forum.effectivealtruism.org/posts/s4f83vkkSDL6my44j/foundation-entrepreneurship-how-the-first-training-program'],
+['Beyond the grant',['Convening, signalling and co-funding can matter more than the cheque','Gates provided about 12% of GAVI\'s lifetime funding; GAVI has moved $60B+','End each recommendation with one non-grant action'],'Joey Savoie, "Your Grants Are the Floor, Not the Ceiling" (Measured Life, May 2026)','https://measuredlife.substack.com/p/your-grants-are-the-floor-not-the'],
+['High-risk grants',['A portfolio can rationally fund work that will probably fail, if the upside is large','Be explicit about the probability and the payoff (see the long-shot tool)'],'Holden Karnofsky, "Hits-based giving" (2016)','https://forum.effectivealtruism.org/posts/badD656AemGYnraMt/hits-based-giving']];
+const TEMPLATE=`Recommendation: [fund / don't fund], [amount], [structure], because [one sentence].
+
+What it is: [organisation, ask, share of budget].
+
+Case for: 1. … 2. … 3. …
+Case against: 1. … 2. … 3. …
+
+Cost-effectiveness: [paste table] Benchmark: [which, source].
+
+Counterfactuals: [who else would fund; what the team would do otherwise; what happens anyway].
+
+Key uncertainties and what would change my mind: 1. … 2. … 3. …
+
+Structure: [tranches, milestone, match, reporting, exit].
+
+Diligence still to do: [3–5 questions, who you'd ask].
+
+Beyond the grant: [introduction, co-funder, advice].
+
+Methods and AI use: [tools used, where; prompt threads available on request].`;
+$('frameCols').innerHTML=FRAME.map(([h,items,src,u])=>`<details class="fold" open><summary>${esc(h)}</summary><ul>${items.map(i=>`<li>${esc(i)}</li>`).join('')}</ul><p class="note">${u?`<a href="${esc(u)}">${esc(src)}</a>`:esc(src)}</p></details>`).join('')+`<details class="fold" open><summary>Recommendation skeleton</summary><pre>${esc(TEMPLATE)}</pre><div class="row"><button id="tplCopy">Copy skeleton</button><span class="toast" id="tplToast"></span></div></details>`;
+$('tplCopy').onclick=()=>copy(TEMPLATE,'tplToast');
+
+/* ---------- Tools elsewhere ---------- */
+const TOOLS=[
+['Spreadsheets you can copy',[['This page as a Google Sheet (make a copy to edit)','https://docs.google.com/spreadsheets/d/1LrFLNqiBxi9_19PfT9zY7oer6BjG4DS8IUdeDuCWQzE/copy','Six sheets with live formulas: cost-effectiveness with three scenarios, multiplier, sizing, weighted factors, allocation, discounting.'],['GiveWell\'s cost-effectiveness models','https://www.givewell.org/how-we-work/our-criteria/cost-effectiveness/cost-effectiveness-models','GiveWell publishes its intervention models as Google Sheets, with every adjustment visible.']]],
+['Probabilistic models',[['Squiggle','https://www.squiggle-language.com/','A short language for distributions and Monte Carlo estimates, with shareable models.'],['Squiggle Hub','https://squigglehub.org/','Public Squiggle models you can read, fork and comment on.'],['Guesstimate','https://www.getguesstimate.com/','Spreadsheet-like Monte Carlo in the browser; good for quick shareable estimates.']]],
+['Cause comparison',[['Rethink Priorities Cross-Cause Cost-Effectiveness Model','https://ccm.rethinkpriorities.org/','Compares interventions across global health, animal welfare and catastrophic risks, with adjustable moral weights.'],['Welfare Footprint Project','https://welfarefootprint.org/','Estimates hours of pain of different intensities averted by welfare reforms.']]],
+['Research and forecasting',[['Founders Pledge research','https://www.founderspledge.com/research','Cause and charity reports with cost-effectiveness reasoning.'],['Metaculus','https://www.metaculus.com/','Forecasting questions; useful for base rates and for writing checkable predictions at grant time.'],['Hypothes.is','https://web.hypothes.is/','Open annotation layer used on this page; works on most web pages and PDFs.']]]];
+$('toolCols').innerHTML=TOOLS.map(([h,ls])=>`<details class="fold" open><summary>${esc(h)}</summary><ul>${ls.map(([t,u,d])=>`<li><a href="${esc(u)}">${esc(t)}</a>: ${esc(d)}</li>`).join('')}</ul></details>`).join('');
+
+/* ---------- Reinstein & The Unjournal ---------- */
+const MINE=[
+['Research on charitable giving',[['"Give if you Win" (Journal of Public Economics, 2019)','https://doi.org/10.1016/j.jpubeco.2018.10.009'],['Empathic and Numerate Giving (Social Psychological and Personality Science, 2021)','https://doi.org/10.1177/1948550619893968'],['When Does Charity Effectiveness Matter to Donors? (working paper)','https://doi.org/10.2139/ssrn.5207397'],['Increasing effective charitable giving: the puzzle (open book)','https://daaronr.github.io/ea_giving_barriers/index.html'],['EA Market Testing: trials and data analysis','https://daaronr.github.io/eamt_data_analysis/'],['EA Market Testing gitbook','https://effective-giving-marketing.gitbook.io/untitled/']]],
+['The Unjournal: evaluations for funders',[['All evaluation packages','https://unjournal.pubpub.org'],['Global health and wellbeing collection','https://unjournal.pubpub.org/global-health-and-wellbeing'],['Evaluation of Rethink Priorities\' review of GiveWell\'s discount rate','https://unjournal.pubpub.org/pub/evalsumgivewelldiscount/'],['Evaluations of a meta-analysis of meat-reduction interventions','https://forum.effectivealtruism.org/posts/iPcsAEzoMQTdCswDf/can-we-do-useful-meta-analysis-unjournal-evaluations-of'],['Pivotal Questions','https://info.unjournal.org/pivotal-questions.html']]],
+['Animal welfare',[['Animal welfare hub','https://uj-awe-wg.netlify.app/'],['Cultivated-meat cost model (Monte Carlo)','https://unjournal.github.io/cm_pq_modeling/'],['How much do plant-based products substitute for animal products?','https://forum.effectivealtruism.org/posts/3Eh8MbqLwFBsD7GK2/how-much-do-plant-based-products-substitute-for-animal'],['Is cultured meat commercially viable?','https://forum.effectivealtruism.org/posts/7ha23d3qzXiCqYLDq/is-cultured-meat-commercially-viable-unjournal-s-first']]],
+['Funder practice and giving data',[['Grantmakers: consider sharing rough probabilities with applicants','https://forum.effectivealtruism.org/posts/tYdbSisp35fmo4mHB/grantmakers-consider-sharing-rough-probabilities-and-brief'],['EA Survey 2020: donation data','https://forum.effectivealtruism.org/posts/nb6tQ5MRRpXydJQFq/ea-survey-2020-series-donation-data'],['Giving What We Can pledge page trial','https://forum.effectivealtruism.org/posts/YYm4crzcYmCiLYwyZ/giving-what-we-can-pledge-page-trial-ea-market-testing'],['Bequests and inheritance survey','https://forum.effectivealtruism.org/posts/yfpGTWTry9e5pDX4y/have-you-written-a-will-involving-a-bequest-to-charity-do'],['Wellbeing measurement workshop','https://uj-wellbeing-workshop.netlify.app/']]],
+['Tools and dashboards',[['Research prioritisation dashboard','https://uj-prioritization-dashboard.netlify.app/'],['AI-wealth philanthropy tracker','https://uj-ai-wealth-philanthropy-steelman.netlify.app/'],['Unjournal research tools and interfaces','https://daaronr.github.io/unjournal_tools_interfaces/'],['More projects','https://projects.davidreinstein.org/'],['David Reinstein: CV','https://www.davidreinstein.org/cv/']]]];
+$('mineCols').innerHTML=MINE.map(([h,ls])=>`<details class="fold" open><summary>${esc(h)}</summary><ul>${ls.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul></details>`).join('');
+
+tagTips();show();
+}
+</script>
+<script async src="https://hypothes.is/embed.js"></script>
+</body>
+</html>
