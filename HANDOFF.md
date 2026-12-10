@@ -1,30 +1,58 @@
-# Handoff: continuing work on the grantmaking toolkit
+# Handover: grantmaking toolkit (2026-12-10)
 
-For a person or a new AI session picking this up. Read [provenance/PROVENANCE.md](provenance/PROVENANCE.md) first: it says what David Reinstein asked for and what has been done.
+Checked as of 10 Dec 2026, about 1pm EST. For a new AI session or a person picking this up. Read this, then [provenance/PROVENANCE.md](provenance/PROVENANCE.md) (what David Reinstein asked for versus what the AI did) and [provenance/REVIEW_fable.md](provenance/REVIEW_fable.md) (an independent model review).
 
-## What it is
-- Live site: https://grantmaking-toolkit.netlify.app/ (Netlify site `grantmaking-toolkit`, deployed from this folder by CLI; GitHub is not wired to auto-deploy).
-- Repo: https://github.com/daaronr/grantmaking-toolkit (public; work on `main`).
-- One file, `index.html`: tabs are `<section id=...>` blocks shown by hash (`#cea`, `#mc`, `#size`, `#wfm`, `#meta`, `#ev`, `#bench`, `#evid`, `#frame`, `#tools`, `#mine`, `#about`). Data lives in JS arrays near the bottom: `CEA_ROWS`, `PRESETS` (examples), `MCF` (Monte Carlo factors), `META`, `BENCH`, `EVID`, `FRAME`, `TOOLS`, `MINE`. Tooltips: any `data-tip` attribute.
-- Spreadsheet: `grantmaking_templates.xlsx`, built by `python3 tools/make_xlsx.py <outpath>`. A Google Sheet copy (view-only link on the page) is updated by hand.
+## Goal
+A public, transparent toolkit for evaluating grants quickly: calculators with every adjustment explicit, sourced benchmarks and discount evidence, and an honest record of how it was made. David Reinstein (economist, co-director of [The Unjournal](https://www.unjournal.org)) wants to keep improving it in the open and be able to show others how it was built with AI help, step by step.
 
-## How to deploy
-```bash
-netlify deploy --prod --site grantmaking-toolkit --dir . --no-build
-```
-Then check the live page shows the change. The site has a Netlify form (`estimates`); form detection is on. After any change to the form markup, run `netlify_forms_check.py --site grantmaking-toolkit` (in David's `claude_code_misc_work` repo) to confirm it is still registered. Submissions: Netlify dashboard → Forms → estimates. The site is on the daily spam-audit watch list.
+## Where things stand
+- **Live:** https://grantmaking-toolkit.netlify.app/ (Netlify site `grantmaking-toolkit`, team `daaronr`; deployed from this folder by CLI, not built from GitHub).
+- **Repo:** https://github.com/daaronr/grantmaking-toolkit, public, `main`, clean and pushed (last commit "Form confirmation note; make advocacy credit split explicit").
+- **Page:** 12 tabs in one `index.html`: cost-effectiveness (8 sourced examples plus Blank), Monte Carlo, size & structure, weighted factors, meta charities, EV & discounting (incl. value of information), benchmarks, discount evidence (incl. shrinkage helper), frameworks, tools elsewhere, Reinstein & The Unjournal, How this was made.
+- **Form:** Netlify form `estimates` (registered; detection on). Each submission emails contact@unjournal.org (Netlify email hook). Submitters who give an address get a fixed-text confirmation from contact@, sent by `netlify_form_receipts.py` in David's private `claude_code_misc_work` repo (launchd, every 15 min while his Mac is awake). The site is on the daily Netlify spam-audit watch list.
+- **Spreadsheet:** `grantmaking_templates.xlsx`, built by `tools/make_xlsx.py`, matches the page. The [Google Sheet copy](https://docs.google.com/spreadsheets/d/1LrFLNqiBxi9_19PfT9zY7oer6BjG4DS8IUdeDuCWQzE/edit) lags.
+- **Hypothes.is:** David's 17 comments are all applied and answered ([provenance/hypothesis_threads.md](provenance/hypothesis_threads.md)). Ten "Claude: [Fable review]" suggestions are on the page, not yet responded to. No live annotation session is running.
 
-## Conventions
-- Every figure on the page needs a source link and a tag: *read* (source opened) or *snippet* (search summary only). Don't add a number you haven't checked.
-- Keep each adjustment separate and explained; avoid double-counting discounts.
-- Keep "Why these numbers" notes honest about what is sourced and what is judgement.
-- Hypothes.is: comments from `daaronr` are David's. Reply with text starting "Claude: " from The Unjournal account (`tools/hyp_reply.py`; token `hypothesis_PAT` from a local `.env`, never committed). Replies must set `permissions.read` to the parent's group or they are invisible.
-- Writing: plain, careful, no hype, no decorative emojis. Don't name The Unjournal's evaluators.
-- Update `provenance/PROVENANCE.md` when David gives new direction, quoting his words.
+## Decided
+- Every figure carries a source link and a tag: *read* (source opened) or *snippet* (search summary only). Examples say which numbers are sourced and which are judgement. (David, 10 Dec)
+- Pessimistic and optimistic columns move all inputs together: bounds, not percentiles. Correlation is handled, roughly, in the Monte Carlo. (David's comment 12)
+- Funging credits what the other funder does with the money you free up, on both the cost-effectiveness and meta-charity tabs. (David's comment 13)
+- The outcome name is locked except under Blank. (David's comment 11)
+- Advocacy example: 4–15% is the whole coalition's added chance of success; 15–40% is this campaign's share. Count each once. (10 Dec, after Fable flagged a possible double count)
+- The provenance tab credits Elevate Philanthropy's approach and Joey Savoie's essays as influences. It does not mention any application or programme, and should not. (David, 10 Dec)
+- Animal examples show DALY-equivalents, with a prominent caveat that the conversion is contentious. (David asked for extensions "with public caveats and notes")
 
-## Open items (10 Dec 2026)
-- All eight examples are now built from sources (notes in `provenance/research_notes/`), but several discounts are still judgement; a person should check each "Why these numbers" note against its links.
-- The animal examples' DALY-equivalents are contentious by design; keep the caveats with them.
-- Google Sheet lags the Excel template (new funging row, sourced SMS numbers): re-import `grantmaking_templates.xlsx` into it by hand.
-- Estimates form: Netlify emails contact@unjournal.org on each submission (site email hook). Submitters who give an address get a fixed-text confirmation from contact@, sent by a job on David's Mac (`netlify_form_receipts.py` in `claude_code_misc_work`, every 15 minutes while the Mac is awake).
-- Fable review: see `provenance/REVIEW_fable.md` for suggested improvements not yet made.
+## Open: waiting on someone
+- Google Sheet: re-import `grantmaking_templates.xlsx` into it (David, by hand; the Drive connector can't replace sheet contents).
+- Two test submissions in Netlify → Forms → estimates can be deleted (David).
+- Whether to answer or act on the ten Fable suggestions posted on the page (David).
+
+## Next steps
+1. Work through [REVIEW_fable.md](provenance/REVIEW_fable.md) section 5, in order. The first item matters most: Monte Carlo now reports both median and cost per expected outcome, but "base" is still undefined as median or mean.
+2. Spot-check the sources the review could not match (its finding 24: GWWC 6×, 30× and 30%-after-five-years figures; 45.7% cage-free; 0.3 SD; "8×"). Fix links or tags.
+3. Keep `provenance/PROVENANCE.md` current: quote David's new requests and comments, and add each scripted edit to `tools/edit_rounds/`.
+4. If David wants a narrative "how this was built" write-up for others, draft it from PROVENANCE.md, the commit log and the Hypothes.is threads.
+
+## Don't
+- Don't mention David's job applications, application programmes or private study notes anywhere public: page, repo, commits, annotations.
+- Don't name The Unjournal's evaluators.
+- Don't publish, email or post on David's behalf without his OK. Hypothes.is replies to his own comments on this page are fine; reply to other people's comments only with his approval.
+- Don't change the receipt email text or the notification setup without telling David; it sends from contact@unjournal.org.
+- Don't commit tokens (`hypothesis_PAT` lives in a local `.env`, never in the repo).
+
+## Gotchas
+- Deploy: `netlify deploy --prod --site grantmaking-toolkit --dir . --no-build`, then check the live page. Run `netlify_forms_check.py --site grantmaking-toolkit` after touching the form markup.
+- Page tools don't run on a `file://` preview; use a draft deploy (`netlify deploy` without `--prod`) and test in a browser.
+- GiveWell blocks automated fetches and shows a captcha. Wayback `id_` snapshots (`web.archive.org/web/<timestamp>id_/<url>`) worked; the r.jina.ai proxy now returns 401. Cite the canonical givewell.org URL.
+- Hypothes.is replies must set `permissions.read` to the parent's group, or only the poster can see them. Scripts: `tools/hyp_list.py`, `tools/hyp_reply.py`, `tools/hyp_export.py`.
+- Preset `why` text is HTML inside single-quoted JS strings: escape apostrophes as `\'`.
+- Example inputs accept commas (`num()` strips them); share-type Monte Carlo factors are logit-normal only when the whole range is below 1.
+
+## Key files and links
+- `index.html`: the whole site. Data arrays near the bottom: `CEA_ROWS`, `PRESETS`, `MCF`, `META`, `BENCH`, `EVID`, `FRAME`, `TOOLS`, `MINE`.
+- `provenance/PROVENANCE.md`: David's inputs (quoted) versus the AI's work; influences; limits.
+- `provenance/hypothesis_threads.md` / `.json`: all comment threads.
+- `provenance/research_notes/`: research agents' source notes.
+- `provenance/REVIEW_fable.md`: independent review, 29 findings, 10 suggestions.
+- `tools/`: spreadsheet builder, Hypothes.is scripts, every scripted edit (`edit_rounds/`).
+- https://github.com/daaronr/grantmaking-toolkit/commits/main: full change history.
