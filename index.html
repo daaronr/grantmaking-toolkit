@@ -89,7 +89,7 @@ footer{padding-block:20px 40px;color:var(--mute);font-size:13px;border-top:1px s
 <body>
 <header class="wrap">
   <h1>Grantmaking toolkit</h1>
-  <p>Calculators, benchmarks and sources for evaluating a grant quickly and transparently: cost-effectiveness with every adjustment explicit, Monte Carlo ranges, grant sizing, weighted factor models and meta-charity multipliers. Each calculator copies its result as a Markdown table.</p>
+  <p>Calculators, benchmarks and sources for evaluating a grant quickly and transparently: cost-effectiveness with every <span data-tip="The aim is to make every adjustment and discount factor explicit, and to justify or reference each one: replication, transfer to a new setting, implementation, what would happen anyway, and funging. Each has a note and a source on the Discount evidence tab.">adjustment explicit</span>, Monte Carlo ranges, grant sizing, weighted factor models and meta-charity multipliers. Each calculator copies its result as a Markdown table.</p>
   <div class="sign">
     <span><b>Explanations:</b> <span data-tip="Like this. Hover, tab to, or tap any dotted-underlined text for a fuller explanation or the source behind a number.">dotted underlines</span> open notes and sources.</span>
     <span><b>Comments:</b> select any text and click Annotate in the <a href="https://web.hypothes.is/">Hypothes.is</a> sidebar (top right). Public annotations are visible to everyone.</span>
@@ -100,7 +100,7 @@ footer{padding-block:20px 40px;color:var(--mute);font-size:13px;border-top:1px s
       <li>Every example uses stylised numbers chosen to illustrate the method, not real programme data. Replace them with your own.</li>
       <li>Work left to right: the input table, then the readout and chart. Copy buttons put the result on your clipboard as a Markdown table for a memo or doc.</li>
       <li>Sources were checked on 10 Dec 2026 and are tagged: <span class="tag">read</span> means the source page or paper abstract was read; <span class="tag">snippet</span> means only a search snippet or a secondary source was seen. Open the link before quoting a figure.</li>
-      <li>Built by David Reinstein (<a href="https://www.unjournal.org">The Unjournal</a>) with Claude Code, December 2026. The calculators, templates and wording are AI-assisted and checked by hand; corrections welcome via Hypothes.is.</li>
+      <li>Built by David Reinstein (<a href="https://www.unjournal.org">The Unjournal</a>) with Claude Code, December 2026. The calculators, templates and wording are AI-assisted. We are checking them by hand and will document and annotate those checks as we go. Corrections and suggestions, stylistic and substantive, are welcome via Hypothes.is.</li>
     </ul>
   </details>
 </header>
@@ -303,7 +303,7 @@ footer{padding-block:20px 40px;color:var(--mute);font-size:13px;border-top:1px s
 </section>
 
 </main>
-<footer class="wrap">David Reinstein · <a href="https://www.unjournal.org">The Unjournal</a> · <a href="https://www.davidreinstein.org">davidreinstein.org</a> · Built with Claude Code, December 2026. Example numbers are stylised. Comments and corrections welcome through Hypothes.is.</footer>
+<footer class="wrap">David Reinstein · <a href="https://www.unjournal.org">The Unjournal</a> · <a href="https://www.davidreinstein.org">davidreinstein.org</a> · Built with Claude Code, December 2026. Example numbers are stylised. Corrections and suggestions, stylistic and substantive, are welcome through Hypothes.is.</footer>
 <div id="tipbox" hidden></div>
 
 <script>
@@ -433,6 +433,7 @@ const META=[
   ['Research evaluation is also meta work: The Unjournal commissions public expert evaluations of research that funders rely on.','read','https://www.unjournal.org']]],
  ['What to watch for',[
   ['Double counting: several organisations may each claim the same donor or donation. Ask how attribution is split.','judgement',''],
+  ['Substitution between charities: money a campaign raises may partly come out of donors\' other giving, so "money moved" overstates new giving. Evidence: Reinstein 2011 finds displacement within households, especially for larger donors.','read','https://doi.org/10.2202/1935-1682.2487'],
   ['Average versus marginal: a strong historical multiplier says little about the next dollar if growth is slowing or the best donors are already reached.','judgement',''],
   ['Self-reported counterfactuals: donor surveys tend to overstate influence; look for comparison groups or conservative assumptions.','judgement',''],
   ['Time and attrition: pledged future giving needs discounting for dropout and delay (see the retention tool).','judgement',''],
@@ -528,12 +529,12 @@ $('toolCols').innerHTML=TOOLS.map(([h,ls])=>`<details class="fold" open><summary
 
 /* ---------- Reinstein & The Unjournal ---------- */
 const MINE=[
-['Research on charitable giving',[['"Give if you Win" (Journal of Public Economics, 2019)','https://doi.org/10.1016/j.jpubeco.2018.10.009'],['Empathic and Numerate Giving (Social Psychological and Personality Science, 2021)','https://doi.org/10.1177/1948550619893968'],['When Does Charity Effectiveness Matter to Donors? (working paper)','https://doi.org/10.2139/ssrn.5207397'],['Increasing effective charitable giving: the puzzle (open book)','https://daaronr.github.io/ea_giving_barriers/index.html'],['EA Market Testing: trials and data analysis','https://daaronr.github.io/eamt_data_analysis/'],['EA Market Testing gitbook','https://effective-giving-marketing.gitbook.io/untitled/']]],
+['Research on charitable giving',[['Does One Charitable Contribution Come at the Expense of Another? (B.E. Journal of Economic Analysis & Policy, 2011)','https://doi.org/10.2202/1935-1682.2487','Substitution between charities: households that give more to one cause tend to give more to others overall, but within households many shocks to one cause displace giving to others, especially for larger donors. Relevant whenever a grant funds fundraising: some of the money raised may come out of other charities.'],['Substitution and crowding-out experiments (preregistration, AEA RCT Registry)','https://doi.org/10.1257/rct.2180','Lab and field trials asking whether one appeal or contribution comes at the expense of another; an updated paper with new lab and field experiments is in preparation.'],['"Give if you Win" (Journal of Public Economics, 2019)','https://doi.org/10.1016/j.jpubeco.2018.10.009'],['Empathic and Numerate Giving (Social Psychological and Personality Science, 2021)','https://doi.org/10.1177/1948550619893968'],['When Does Charity Effectiveness Matter to Donors? (working paper)','https://doi.org/10.2139/ssrn.5207397'],['Increasing effective charitable giving: the puzzle (open book)','https://daaronr.github.io/ea_giving_barriers/index.html'],['EA Market Testing: trials and data analysis','https://daaronr.github.io/eamt_data_analysis/'],['EA Market Testing gitbook','https://effective-giving-marketing.gitbook.io/untitled/']]],
 ['The Unjournal: evaluations for funders',[['All evaluation packages','https://unjournal.pubpub.org'],['Global health and wellbeing collection','https://unjournal.pubpub.org/global-health-and-wellbeing'],['Evaluation of Rethink Priorities\' review of GiveWell\'s discount rate','https://unjournal.pubpub.org/pub/evalsumgivewelldiscount/'],['Evaluations of a meta-analysis of meat-reduction interventions','https://forum.effectivealtruism.org/posts/iPcsAEzoMQTdCswDf/can-we-do-useful-meta-analysis-unjournal-evaluations-of'],['Pivotal Questions','https://info.unjournal.org/pivotal-questions.html']]],
 ['Animal welfare',[['Animal welfare hub','https://uj-awe-wg.netlify.app/'],['Cultivated-meat cost model (Monte Carlo)','https://unjournal.github.io/cm_pq_modeling/'],['How much do plant-based products substitute for animal products?','https://forum.effectivealtruism.org/posts/3Eh8MbqLwFBsD7GK2/how-much-do-plant-based-products-substitute-for-animal'],['Is cultured meat commercially viable?','https://forum.effectivealtruism.org/posts/7ha23d3qzXiCqYLDq/is-cultured-meat-commercially-viable-unjournal-s-first']]],
 ['Funder practice and giving data',[['Grantmakers: consider sharing rough probabilities with applicants','https://forum.effectivealtruism.org/posts/tYdbSisp35fmo4mHB/grantmakers-consider-sharing-rough-probabilities-and-brief'],['EA Survey 2020: donation data','https://forum.effectivealtruism.org/posts/nb6tQ5MRRpXydJQFq/ea-survey-2020-series-donation-data'],['Giving What We Can pledge page trial','https://forum.effectivealtruism.org/posts/YYm4crzcYmCiLYwyZ/giving-what-we-can-pledge-page-trial-ea-market-testing'],['Bequests and inheritance survey','https://forum.effectivealtruism.org/posts/yfpGTWTry9e5pDX4y/have-you-written-a-will-involving-a-bequest-to-charity-do'],['Wellbeing measurement workshop','https://uj-wellbeing-workshop.netlify.app/']]],
 ['Tools and dashboards',[['Research prioritisation dashboard','https://uj-prioritization-dashboard.netlify.app/'],['AI-wealth philanthropy tracker','https://uj-ai-wealth-philanthropy-steelman.netlify.app/'],['Unjournal research tools and interfaces','https://daaronr.github.io/unjournal_tools_interfaces/'],['More projects','https://projects.davidreinstein.org/'],['David Reinstein: CV','https://www.davidreinstein.org/cv/']]]];
-$('mineCols').innerHTML=MINE.map(([h,ls])=>`<details class="fold" open><summary>${esc(h)}</summary><ul>${ls.map(([t,u])=>`<li><a href="${esc(u)}">${esc(t)}</a></li>`).join('')}</ul></details>`).join('');
+$('mineCols').innerHTML=MINE.map(([h,ls])=>`<details class="fold" open><summary>${esc(h)}</summary><ul>${ls.map(([t,u,tp])=>`<li><a href="${esc(u)}">${esc(t)}</a>${tp?` <span class="tag" data-tip="${esc(tp)}">why</span>`:''}</li>`).join('')}</ul></details>`).join('');
 
 tagTips();show();
 }
