@@ -23,7 +23,8 @@ Then check the live page shows the change. The site has a Netlify form (`estimat
 - Update `provenance/PROVENANCE.md` when David gives new direction, quoting his words.
 
 ## Open items (10 Dec 2026)
-- Four examples (bednet, cage-free, humane fish, effective-giving campaign) need the same sourcing treatment as the SMS example; a research agent was gathering sources.
-- Optional common-unit conversion (DALYs or GiveWell units, with moral weights) was proposed; contentious, so caveats matter.
-- Google Sheet lags the Excel template (new funging row, SMS numbers).
+- All eight examples are now built from sources (notes in `provenance/research_notes/`), but several discounts are still judgement; a person should check each "Why these numbers" note against its links.
+- The animal examples' DALY-equivalents are contentious by design; keep the caveats with them.
+- Google Sheet lags the Excel template (new funging row, sourced SMS numbers): re-import `grantmaking_templates.xlsx` into it by hand.
+- Estimates form: nobody is notified of new submissions yet; set up an email notification if wanted.
 - Fable review: see `provenance/REVIEW_fable.md` for suggested improvements not yet made.
