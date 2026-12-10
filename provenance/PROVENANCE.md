@@ -54,7 +54,7 @@ After Claude listed weak spots and possible extensions, David wrote:
 - **Model and tool.** Claude Opus 5.5 in Claude Code (Anthropic), working in this repository. It wrote all page code, calculators, the spreadsheet template ([tools/make_xlsx.py](../tools/make_xlsx.py)) and wording, and chose the example numbers.
 - **Research.** Background Claude agents searched and read sources: one for source verification across the Benchmarks and Discount evidence tabs, one for the SMS and teacher-coaching examples ([research_notes/](research_notes/)), one for the remaining examples and the extensions. Figures were checked against the paper, abstract or page and tagged *read* or *snippet* on the page.
 - **Live editing.** For each Hypothes.is comment: edit ([tools/edit_rounds/](../tools/edit_rounds/) has every scripted edit), deploy to Netlify, check the live page in a browser, reply "Claude: ..." from The Unjournal's Hypothes.is account ([tools/hyp_list.py](../tools/hyp_list.py), [tools/hyp_reply.py](../tools/hyp_reply.py)).
-- **Review.** A review by Claude Fable 5.2 (a different Claude model, fresh context) was queued on 10 Dec. Its findings and any changes it made are in [REVIEW_fable.md](REVIEW_fable.md) once it finishes.
+- **Review.** A review by Claude Fable 5.2 (a different Claude model, fresh context: it saw the public page and this repository, not the building conversation) was done on 10 Dec. Its findings, the fixes it made (branch `fable-review`) and its suggestions are in [REVIEW_fable.md](REVIEW_fable.md). It is an AI review, not a human check.
 - **Every change** is in the [commit history](https://github.com/daaronr/grantmaking-toolkit/commits/main).
 
 ## 3. Influences
@@ -78,6 +78,6 @@ After Claude listed weak spots and possible extensions, David wrote:
 | `provenance/PROVENANCE.md` | This file |
 | `provenance/hypothesis_threads.md` / `.json` | David's page comments and Claude's replies |
 | `provenance/research_notes/` | Research agents' notes with sources |
-| `provenance/REVIEW_fable.md` | Independent model review (when finished) |
+| `provenance/REVIEW_fable.md` | Review by a second AI model (Claude Fable 5.2), 10 Dec 2026 |
 | `tools/` | Build, Hypothes.is and edit scripts |
 | `HANDOFF.md` | How to continue the work (for a person or a new AI session) |
