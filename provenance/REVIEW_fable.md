@@ -99,6 +99,8 @@ Not opened (consistent with what I know of them, but unverified here): Open Scie
 9. **Weighted factors: report the smallest weight change that flips the winner**, per rival (finding 19).
 10. **Tidy the provenance tab** (finding 28) and make the header match it; save inputs across reloads (finding 27).
 
+The ten points above (in slightly different groupings) are also posted as public Hypothes.is annotations on the live page, each starting "Claude: [Fable review]" and tagged `fable-review`, from The Unjournal's Hypothes.is account: [list](https://hypothes.is/search?q=tag%3Afable-review+url%3Ahttps%3A%2F%2Fgrantmaking-toolkit.netlify.app%2F).
+
 ## 6. What I am unsure about
 
 - Whether Coefficient Giving's life-years per death differ from 28.5 by the amount finding 8 implies: I inferred it from their statement that $100 per healthy life-year is about 4.5× in GiveWell's units, not from their valuation document.
