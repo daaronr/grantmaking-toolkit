@@ -1,0 +1,83 @@
+# Provenance: how the grantmaking toolkit was made
+
+*Written by Claude (Opus 5.5, in Claude Code) on 10 Dec 2026 at David Reinstein's request; checked against the conversation log and commit history. Corrections welcome.*
+
+The [grantmaking toolkit](https://grantmaking-toolkit.netlify.app/) is a set of calculators and sourced reference material for evaluating grants transparently. It was built in about two days, almost entirely by an AI model, steered by David Reinstein's requests and his comments on the live page. This document separates **what David contributed** from **what the AI did**, so readers can judge each part.
+
+## 1. David Reinstein's input
+
+Quoted from his messages and comments, lightly trimmed. Square brackets mark Claude's paraphrase or a redaction of private context.
+
+### 1.1 Original request (9 Dec 2026)
+> "[Help me have] available an interface and tools ... spreadsheets, calculators, dashboards, linked references and tools for common methods and justifications e.g., for various discounting of effect sizes, comparative examples... ... my previous writings and work."
+
+The first version was a private working page, built alongside private study notes on grantmaking practice. Those notes are not published.
+
+### 1.2 Making it public (10 Dec 2026)
+> "Cockpit page is cool, but let's 1. Host it on Netlify, 2. [remove references to the private context it was built in], 3. Use tooltips more to give fuller explanations and attributions/provenance throughout, folding boxes a bit more too, 4. add the hypothesis plugin and signposting, 5. link some gsheets/and or other interactive transparent shareable tools, 6. "Your work" should refer to David Reinstein/The Unjournal", 7. a few more "Cost-effectiveness with adjustments" examples, 8. some discussion/mention of the meta-charity implementations"
+
+> "GitHub repo yes good. Verify unverified sources and claims. Move google sheet to [David's personal] account if possible"
+
+> "old page should link new one"
+
+### 1.3 Seventeen comments on the live page (Hypothes.is, 10 Dec 2026)
+All public. Full text with Claude's replies: [hypothesis_threads.md](hypothesis_threads.md) (machine-readable: [hypothesis_threads.json](hypothesis_threads.json)).
+
+| # | David's comment (shortened) | What changed |
+|---|---|---|
+| 1 | Make the aim explicit: "all adjustment and discount factors explicit and justified/referenced" (as a tooltip) | Tooltip on the header |
+| 2 | "Put up some of the research work and discussion on substitution in charitable giving" | Reinstein 2011 and the crowding-out preregistration added; substitution pitfall on the Meta charities tab |
+| 3 | "These have not all been checked by hand. They are being checked by hand" | Status wording changed throughout |
+| 4 | Aid example: "super vague ... missing the correspondence to the outcome of interest" | Rebuilt to count deaths averted |
+| 5 | Invite "corrections and suggestions, both stylistic and substantive" | Wording changed |
+| 6 | Benchmark "not really an ultimate outcome. It's very vague" | Same rebuild as 4; CGD and advocacy-leverage benchmarks added |
+| 7 | Teacher coaching "before-after study" suggests a particular study; make that prominent | Renamed "hypothetical, low-income country"; "Why these numbers" opens by default |
+| 8 | Coaching benchmark "very hypothetical ... rich country or a poor country?" | Sourced discount and benchmark; rich vs poor note |
+| 9 | "engineer a way to export this to a spreadsheet and also import" | CSV download and import |
+| 10 | SMS example: "Give narrower references, links, and more tooltip explanation" | Rebuilt on a meta-analysis, a trial and GiveWell parameters |
+| 11 | Don't let users rename the outcome without changing the content: "a potential failure mode" | Outcome name fixed except under Blank |
+| 12 | What are the three columns? "assuming complete independence ... perhaps ... a sort of correlated model" | Column tooltips; correlation input in the Monte Carlo |
+| 13 | Funging "assuming that there's zero value of the money that the funder would have spent on something else" | New input: value of the freed money |
+| 14 | Let people add "notes on these rows and perhaps also some measure of confidence"; define pessimistic and optimistic | Notes column; tooltips say the columns are extreme bounds, not percentiles |
+| 15 | Commas in large numbers | Thousands separators |
+| 16 | Internal validity: "Link or provide benchmarks ... a calculator that could take inputs" | Benchmarks in tooltip; shrinkage helper |
+| 17 | Monte Carlo independence text "rather ad hoc ... I also don't think this works for all outcomes. It seems specific to vaccinations" | Fuller, franker notes; load any example into the Monte Carlo |
+
+Comment 12 and comment 13 changed the method, not just the presentation.
+
+### 1.4 Extensions, provenance and review (10 Dec 2026)
+After Claude listed weak spots and possible extensions, David wrote:
+> "Fix what you can now based on your above comments. Extensions as you suggested with public caveats and notes. Allow people to submit their estimates with perhaps feedback embedded as you say in a [Netlify] form ... for us to continue improving this. Prepare a handoff/export of everything that was used to create this ... clearly document the PROVENANCE and how it was created on the page and in linked resources. ... queue an agent to run a critical and constructive look at these tools ... with Claude Fable and make obvious adjustments and comment on suggested improvements ... make it clear and highlight what things were specifically my input either in the initial prompt or within the successive feedback with hypothesis"
+
+## 2. What the AI did
+
+- **Model and tool.** Claude Opus 5.5 in Claude Code (Anthropic), working in this repository. It wrote all page code, calculators, the spreadsheet template ([tools/make_xlsx.py](../tools/make_xlsx.py)) and wording, and chose the example numbers.
+- **Research.** Background Claude agents searched and read sources: one for source verification across the Benchmarks and Discount evidence tabs, one for the SMS and teacher-coaching examples ([research_notes/](research_notes/)), one for the remaining examples and the extensions. Figures were checked against the paper, abstract or page and tagged *read* or *snippet* on the page.
+- **Live editing.** For each Hypothes.is comment: edit ([tools/edit_rounds/](../tools/edit_rounds/) has every scripted edit), deploy to Netlify, check the live page in a browser, reply "Claude: ..." from The Unjournal's Hypothes.is account ([tools/hyp_list.py](../tools/hyp_list.py), [tools/hyp_reply.py](../tools/hyp_reply.py)).
+- **Review.** A review by Claude Fable 5.2 (a different Claude model, fresh context) was queued on 10 Dec. Its findings and any changes it made are in [REVIEW_fable.md](REVIEW_fable.md) once it finishes.
+- **Every change** is in the [commit history](https://github.com/daaronr/grantmaking-toolkit/commits/main).
+
+## 3. Influences
+
+- **Elevate Philanthropy** and **Joey Savoie's essays** (Measured Life) shaped the framing: explicit discounts, sizing a grant by the grantee's dependence on you, exit rules, and non-grant levers. Specific essays are cited where used. Neither has reviewed or endorsed the page.
+- GiveWell's published cost-effectiveness methods; Charity Entrepreneurship / Ambitious Impact's weighted factor models; Rethink Priorities, Giving What We Can and Animal Charity Evaluators reports; The Unjournal's public evaluations.
+- David Reinstein's own research on substitution in charitable giving.
+
+## 4. Known limits
+
+- Not yet checked line by line by a person. Example numbers mix sourced figures and judgement; each example's note says which.
+- The Monte Carlo correlation is a single shared shock; the value-of-information calculator is a simplified yes/no decision. Both say so on the page.
+- The Google Sheet copy is maintained by hand and may lag the page; the Excel template is regenerated by `tools/make_xlsx.py`.
+
+## 5. Files
+
+| Path | What it is |
+|---|---|
+| `index.html` | The whole site (static HTML and JavaScript) |
+| `grantmaking_templates.xlsx` | Spreadsheet template, built by `tools/make_xlsx.py` |
+| `provenance/PROVENANCE.md` | This file |
+| `provenance/hypothesis_threads.md` / `.json` | David's page comments and Claude's replies |
+| `provenance/research_notes/` | Research agents' notes with sources |
+| `provenance/REVIEW_fable.md` | Independent model review (when finished) |
+| `tools/` | Build, Hypothes.is and edit scripts |
+| `HANDOFF.md` | How to continue the work (for a person or a new AI session) |
