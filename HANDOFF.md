@@ -26,5 +26,5 @@ Then check the live page shows the change. The site has a Netlify form (`estimat
 - All eight examples are now built from sources (notes in `provenance/research_notes/`), but several discounts are still judgement; a person should check each "Why these numbers" note against its links.
 - The animal examples' DALY-equivalents are contentious by design; keep the caveats with them.
 - Google Sheet lags the Excel template (new funging row, sourced SMS numbers): re-import `grantmaking_templates.xlsx` into it by hand.
-- Estimates form: nobody is notified of new submissions yet; set up an email notification if wanted.
+- Estimates form: Netlify emails contact@unjournal.org on each submission (site email hook). Submitters who give an address get a fixed-text confirmation from contact@, sent by a job on David's Mac (`netlify_form_receipts.py` in `claude_code_misc_work`, every 15 minutes while the Mac is awake).
 - Fable review: see `provenance/REVIEW_fable.md` for suggested improvements not yet made.
