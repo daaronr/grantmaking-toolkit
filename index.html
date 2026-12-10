@@ -440,7 +440,7 @@ document.addEventListener('focusout',hideTip);
 document.addEventListener('click',e=>{const el=e.target.closest('[data-tip]');if(el){tipEl===el&&!tip.hidden?hideTip():showTip(el)}else hideTip()});
 addEventListener('scroll',hideTip,{passive:true});
 const T=(text,t)=>`<span data-tip="${esc(t)}">${esc(text)}</span>`;
-const TAGS={read:'Source page or paper abstract read (checked 10 Dec 2026).',snippet:'Seen only in a search snippet or a secondary source; verify on the source page before quoting.'};
+const TAGS={read:'Source page or paper abstract read by an AI research agent (10 Dec 2026). Not yet checked by a person, and the figure may sit in a linked report rather than on the linked page itself.',snippet:'Seen only in a search snippet or a secondary source; verify on the source page before quoting.'};
 const tagHtml=t=>`<span class="tag" data-tip="${esc(TAGS[t])}">${t}</span>`;
 
 /* ---------- tabs ---------- */
