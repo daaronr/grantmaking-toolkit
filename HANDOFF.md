@@ -15,7 +15,7 @@ A public, transparent toolkit for evaluating grants quickly: calculators with ev
 
 ## Decided
 - Every figure carries a source link and a tag: *read* (source opened) or *snippet* (search summary only). Examples say which numbers are sourced and which are judgement. (David, 10 Dec)
-- Pessimistic and optimistic columns move all inputs together: bounds, not percentiles. Correlation is handled, roughly, in the Monte Carlo. (David's comment 12)
+- Each input's pessimistic, base and optimistic values are its 5th percentile, median and 95th percentile, judged on its own. Each column's result moves all inputs together, so the pessimistic and optimistic results are extreme bounds, not percentiles of the result. The cost per expected outcome (simulated, correlation 0.3) is shown beneath the base case. Correlation is handled, roughly, in the Monte Carlo. (13 Dec, after David chose "Start with 1". His comment 14 had suggested 20th/80th; 5th/95th was used so the Monte Carlo reads the same numbers. Comment 12 for the correlation.)
 - Funging credits what the other funder does with the money you free up, on both the cost-effectiveness and meta-charity tabs. (David's comment 13)
 - The outcome name is locked except under Blank. (David's comment 11)
 - Advocacy example: 4–15% is the whole coalition's added chance of success; 15–40% is this campaign's share. Count each once. (10 Dec, after Fable flagged a possible double count)
@@ -28,7 +28,7 @@ A public, transparent toolkit for evaluating grants quickly: calculators with ev
 - Whether to answer or act on the ten Fable suggestions posted on the page (David).
 
 ## Next steps
-1. Work through [REVIEW_fable.md](provenance/REVIEW_fable.md) section 5, in order. The first item matters most: Monte Carlo now reports both median and cost per expected outcome, but "base" is still undefined as median or mean.
+1. Work through [REVIEW_fable.md](provenance/REVIEW_fable.md) section 5. Items 1 and 2 are done (13 Dec and 10 Dec). Next: item 3 on the cost-effectiveness tab (value freed money against the benchmark, not the programme; the meta tab already does).
 2. Spot-check the sources the review could not match (its finding 24: GWWC 6×, 30× and 30%-after-five-years figures; 45.7% cage-free; 0.3 SD; "8×"). Fix links or tags.
 3. Keep `provenance/PROVENANCE.md` current: quote David's new requests and comments, and add each scripted edit to `tools/edit_rounds/`.
 4. If David wants a narrative "how this was built" write-up for others, draft it from PROVENANCE.md, the commit log and the Hypothes.is threads.
@@ -46,6 +46,8 @@ A public, transparent toolkit for evaluating grants quickly: calculators with ev
 - GiveWell blocks automated fetches and shows a captcha. Wayback `id_` snapshots (`web.archive.org/web/<timestamp>id_/<url>`) worked; the r.jina.ai proxy now returns 401. Cite the canonical givewell.org URL.
 - Hypothes.is replies must set `permissions.read` to the parent's group, or only the poster can see them. Scripts: `tools/hyp_list.py`, `tools/hyp_reply.py`, `tools/hyp_export.py`.
 - Preset `why` text is HTML inside single-quoted JS strings: escape apostrophes as `\'`.
+- `simulate()` and `ceaFactors()` are shared by the cost-effectiveness and Monte Carlo tabs; the seed is fixed (20261213), so the same inputs give the same draws. Monte Carlo rows are `[name, 5th, median, 95th]`; a blank median uses the middle of the range.
+- To test page code from the browser tool, use `document.getElementById` and DOM events: the page's `$` and functions are not visible to the tool's script context.
 - Example inputs accept commas (`num()` strips them); share-type Monte Carlo factors are logit-normal only when the whole range is below 1.
 
 ## Key files and links

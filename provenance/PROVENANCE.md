@@ -49,6 +49,17 @@ Comment 12 and comment 13 changed the method, not just the presentation.
 After Claude listed weak spots and possible extensions, David wrote:
 > "Fix what you can now based on your above comments. Extensions as you suggested with public caveats and notes. Allow people to submit their estimates with perhaps feedback embedded as you say in a [Netlify] form ... for us to continue improving this. Prepare a handoff/export of everything that was used to create this ... clearly document the PROVENANCE and how it was created on the page and in linked resources. ... queue an agent to run a critical and constructive look at these tools ... with Claude Fable and make obvious adjustments and comment on suggested improvements ... make it clear and highlight what things were specifically my input either in the initial prompt or within the successive feedback with hypothesis"
 
+### 1.5 Acting on the review (13 Dec 2026)
+A new Claude Code session (Opus 5.5) gave David an orientation and three suggested next steps, drawn from section 5 of [REVIEW_fable.md](REVIEW_fable.md). He replied:
+> "Start with 1"
+
+Item 1 was: say what "base", "pessimistic" and "optimistic" mean, and report the mean as well as the median (Fable findings 1, 5, 14, 26). Claude chose the details:
+- Each column is now each input's 5th percentile, median and 95th percentile, judged on its own. David's comment 14 had suggested "Perhaps 20th and 80th percentile outcomes". Claude used 5th and 95th instead, so that the Monte Carlo reads the same numbers; the page says so.
+- The cost-effectiveness tab shows the cost per expected outcome (simulated, correlation 0.3) beneath the base case, and flags when the two fall on opposite sides of the benchmark. It does so for the bednet example: base case 1.05× better than the benchmark, expected value 1.02× worse.
+- The Monte Carlo has a median column, loads each example's base value as the median, and starts from the first example. Both tabs use the same seeded draws, so they agree.
+
+Edit script: [tools/edit_rounds/fix_round9.py](../tools/edit_rounds/fix_round9.py), plus small wording edits in the same commit.
+
 ## 2. What the AI did
 
 - **Model and tool.** Claude Opus 5.5 in Claude Code (Anthropic), working in this repository. It wrote all page code, calculators, the spreadsheet template ([tools/make_xlsx.py](../tools/make_xlsx.py)) and wording, and chose the example numbers.

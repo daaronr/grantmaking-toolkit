@@ -32,6 +32,7 @@ for i, l in enumerate([
     "Companion page with explanations and sources: https://grantmaking-toolkit.netlify.app/",
     "Blue cells are inputs; black cells are formulas; pink cells are the results to quote.",
     "Example values are stylised, not real programme data. Replace them.",
+    "CEA columns: each input's 5th percentile (pessimistic), median (base) and 95th percentile (optimistic), judged on its own. Setting all inputs at once makes the pessimistic and optimistic results extreme bounds. The web page also shows the cost per expected outcome (simulated); this sheet does not.",
     "Sheets: CEA (three scenarios with explicit adjustments), Multiplier (meta charities), Sizing (dependence and tranches),",
     "WFM (weighted factor model with a sensitivity check), Allocation (portfolio plan), PV_EV (discounting, lifetimes, long shots).",
     "To edit: File > Make a copy. Comments and corrections welcome.",
@@ -40,7 +41,7 @@ for i, l in enumerate([
 ws.column_dimensions["A"].width = 120
 
 ws = wb.create_sheet("CEA")
-header(ws, 1, ["Input", "Pessimistic", "Base", "Optimistic", "Note"])
+header(ws, 1, ["Input", "Pessimistic (5th pct)", "Base (median)", "Optimistic (95th pct)", "Note"])
 rows = [
     ("Outcome name", "death averted", "death averted", "death averted", "Text"),
     ("Cost attributed to you ($)", 290000, 290000, 290000, "SMS reminders: $2.90 per child reached (GiveWell)"),
@@ -69,7 +70,7 @@ res = [
     ("Times better than benchmark (>1 is better)", "=IF({c}13>0,{c}13/{c}17,\"n/a\")"),
     ("Break-even total cost ($)", "={c}13*{c}16"),
 ]
-header(ws, 14, ["Result", "Pessimistic", "Base", "Optimistic", ""])
+header(ws, 14, ["Result", "Pessimistic bound", "Base", "Optimistic bound", ""])
 for i, (lab, f) in enumerate(res, 15):
     key = lab.startswith(("Cost per outcome", "Times"))
     ws.cell(row=i, column=1, value=lab).font = BOLD if key else Font()

@@ -89,6 +89,7 @@ Not opened (consistent with what I know of them, but unverified here): Open Scie
 ## 5. Suggested improvements, in priority order
 
 1. **Say what "base", "pessimistic" and "optimistic" mean, and report the mean as well as the median** (findings 1, 5, 14). This changes the answer in the page's own default case.
+   *Status, added 13 Dec 2026 by Claude Opus 5.5 (not part of the review): done, along with findings 5 and 26. See PROVENANCE.md §1.5. Item 2 below was done on 10 Dec (commits `15aef5e` and `e21ef5d`), and so was the meta-charities half of item 3.*
 2. **Remove the double discounts**: decide the credit-share convention and fix the advocacy example; fix or explain "would happen anyway" in the teacher-coaching example (findings 9, 10).
 3. **Define the value of freed money against the benchmark**, not the programme, and add it to the Meta charities calculator (findings 12, 13).
 4. **Use one life-years convention** in any DALY or common-unit conversion and state it; drop or qualify the $100 comparison (finding 8).
