@@ -50,9 +50,11 @@ rows = [
     ("Internal validity / replication (kept)", 0.35, 0.55, 0.8, "GiveWell applies -45%"),
     ("External validity / transfer (kept)", 0.6, 0.8, 1, "GiveWell applies -20%"),
     ("Implementation, adherence (kept)", 0.9, 1, 1, ""),
+    ("Persistence / duration (x as measured)", 1, 1, 1, "How long the benefit lasts vs what the study measured (1 = as measured). Deaths averted: 1"),
     ("Would happen anyway (removed)", 0.1, 0, 0, "Already counted in the trial's control group"),
     ("Another funder would cover (removed)", 0.2, 0, 0, "Funging: share of your grant another funder would otherwise have paid"),
-    ("Value of their freed money (x benchmark)", 0.3, 0.5, 0.7, "What the other funder does with the money you free, per dollar, relative to the benchmark (1 = as good as the benchmark); converted into this outcome at the benchmark rate"),
+    ("Value of their freed money (x benchmark)", 0.3, 0.5, 0.7, "What the other funder does with the money you free, per dollar, relative to the benchmark (1 = as good as the benchmark); converted into this outcome at the benchmark rate; also values what leveraged money would otherwise do"),
+    ("Leverage: others' money pulled in (x your grant)", 0, 0, 0, "Crowding in: other funders' money added because of your grant, per $1 of yours. Net of what it would otherwise do"),
     ("DALYs per outcome (0 to skip)", 28.5, 28.5, 28.5, "e.g. 65 life-years at 3% = 28.5"),
     ("Benchmark cost per outcome ($)", 5500, 5500, 5500, "e.g. ~$5,500 per life (AMF, GiveWell 2022-24 average)"),
 ]
@@ -63,15 +65,15 @@ for i, r in enumerate(rows, 2):
     ws.cell(row=i, column=5, value=r[4])
 res = [
     ("Raw outcomes", "={c}4*{c}5"),
-    ("Counterfactual outcomes", "={c}4*{c}5*{c}6*{c}7*{c}8*(1-{c}9)*(1-{c}10)+IF({c}13>0,{c}10*{c}3*{c}11/{c}13,0)"),
-    ("Cost per outcome ($)", "={c}3/{c}16"),
-    ("DALYs", "={c}16*{c}12"),
-    ("Cost per DALY ($)", "=IF({c}18>0,{c}3/{c}18,\"n/a\")"),
-    ("Times better than benchmark (>1 is better)", "=IF({c}13>0,{c}13/{c}17,\"n/a\")"),
-    ("Break-even total cost ($)", "={c}13*{c}16"),
+    ("Counterfactual outcomes", "={c}4*{c}5*{c}6*{c}7*{c}8*{c}9*(1-{c}10)*(1-{c}11+{c}13)+IF({c}15>0,({c}11-{c}13)*{c}3*{c}12/{c}15,0)"),
+    ("Cost per outcome ($)", "={c}3/{c}18"),
+    ("DALYs", "={c}18*{c}14"),
+    ("Cost per DALY ($)", "=IF({c}20>0,{c}3/{c}20,\"n/a\")"),
+    ("Times better than benchmark (>1 is better)", "=IF({c}15>0,{c}15/{c}19,\"n/a\")"),
+    ("Break-even total cost ($)", "={c}15*{c}18"),
 ]
-header(ws, 14, ["Result", "Pessimistic bound", "Base", "Optimistic bound", ""])
-for i, (lab, f) in enumerate(res, 15):
+header(ws, 16, ["Result", "Pessimistic bound", "Base", "Optimistic bound", ""])
+for i, (lab, f) in enumerate(res, 17):
     key = lab.startswith(("Cost per outcome", "Times"))
     ws.cell(row=i, column=1, value=lab).font = BOLD if key else Font()
     for j, col in enumerate("BCD"):
@@ -80,7 +82,7 @@ for i, (lab, f) in enumerate(res, 15):
             c.fill = OUTF
             c.font = RED
         c.number_format = "#,##0.00" if "Times" in lab else "#,##0"
-for r in (15, 16, 18):
+for r in (17, 18, 20):
     for col in "BCD":
         ws[f"{col}{r}"].number_format = "#,##0.0"
 widths(ws, [42, 14, 14, 14, 60])

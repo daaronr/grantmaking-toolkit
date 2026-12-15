@@ -111,6 +111,28 @@ Item 5 was: deep-link every figure to the page that contains it, and have a pers
 
 Edit script: [tools/edit_rounds/fix_round12.py](../tools/edit_rounds/fix_round12.py).
 
+### 1.9 Persistence, leverage and what is not modelled (15 Dec 2026)
+Offered the review's sixth suggestion next, David replied:
+> "Yes, item 6"
+
+Item 6 was: add duration or persistence, and leverage, as inputs, and list what is not modelled (finding 16). What Claude did:
+- **Persistence / duration (× as measured)**, default 1. A multiplicative row for how long a benefit lasts compared with what the study effect covers. Its tooltip says to treat the benchmark the same way.
+- **Leverage (× your grant)**, default 0. This is other funders' money pulled in by the grant, treated as funging in reverse:
+  - The extra money buys outcomes at this programme's rate.
+  - It loses what it would otherwise have done, valued with the existing "value of their freed money" input.
+  - Formula: outcomes = before funging × (1 − covered + leverage) + (covered − leverage) × cost × value ÷ benchmark.
+  - The readout says how much leverage adds.
+- **Both rows are neutral by default, so no example's result changes.**
+  - A first version shifted the simulated "per expected" figures slightly, because neutral rows still drew random numbers. Neutral rows are now skipped, and every example reproduces its earlier figures (SMS $4,885, bednets $5,957).
+  - Hand checks: leverage 0.5 on SMS gives $3,661 per death averted; persistence 0.5 doubles the cost to $9,416.
+- **Example notes.**
+  - Teacher coaching keeps persistence at 1. Learning gains fade, but the benchmark is also an end-of-programme measure, so both sides would need adjusting.
+  - The advocacy example keeps leverage at 0, because the aid at stake is already in its reach.
+- **"What this does not model"** under "How the calculation works": costs borne by others, diminishing returns, chance the organisation fails, other benefits, harms, shared credit, timing, and uncertainty about values. Each says which existing row can stand in, if any.
+- **Elsewhere.** The simulation, the Monte Carlo loader (whose fixed row now covers funging and leverage together), the copied table, CSV import (older files get the defaults) and the spreadsheet template all include both rows.
+
+Edit scripts: [tools/edit_rounds/fix_round13.py](../tools/edit_rounds/fix_round13.py), [fix_round13b.py](../tools/edit_rounds/fix_round13b.py).
+
 ## 2. What the AI did
 
 - **Model and tool.** Claude Opus 5.5 in Claude Code (Anthropic), working in this repository. It wrote all page code, calculators, the spreadsheet template ([tools/make_xlsx.py](../tools/make_xlsx.py)) and wording, and chose the example numbers.
