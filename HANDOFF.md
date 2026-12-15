@@ -30,8 +30,8 @@ A public, transparent toolkit for evaluating grants quickly: calculators with ev
 - Whether to answer or act on the ten Fable suggestions posted on the page (David).
 
 ## Next steps
-1. Work through [REVIEW_fable.md](provenance/REVIEW_fable.md) section 5. Items 1–4 are done (10, 13 and 15 Dec). Next: item 5 (deep links, also next step 2 below), then item 6 (duration/persistence and leverage inputs; a "not modelled" list).
-2. Spot-check the sources the review could not match (its finding 24: GWWC 6×, 30× and 30%-after-five-years figures; 45.7% cage-free; 0.3 SD; "8×"). Fix links or tags.
+1. Work through [REVIEW_fable.md](provenance/REVIEW_fable.md) section 5. Items 1–5 are done (10, 13 and 15 Dec), except item 5's check by a person. Next: item 6 (duration/persistence and leverage inputs; a "not modelled" list).
+2. A person (David) opens the links in [provenance/SPOTCHECK_item5.md](provenance/SPOTCHECK_item5.md) and ticks each row, GiveWell first (scripts can't fetch GiveWell, so that row is tagged *snippet*). Then change tags or wording where a figure doesn't hold. Sources in a data row can be one URL or a list of [label, URL] pairs (`srcLinks`).
 3. Keep `provenance/PROVENANCE.md` current: quote David's new requests and comments, and add each scripted edit to `tools/edit_rounds/`.
 4. If David wants a narrative "how this was built" write-up for others, draft it from PROVENANCE.md, the commit log and the Hypothes.is threads.
 

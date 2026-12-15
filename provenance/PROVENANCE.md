@@ -92,6 +92,25 @@ Item 4 was: use one life-years convention in any DALY or common-unit conversion,
 
 Edit script: [tools/edit_rounds/fix_round11.py](../tools/edit_rounds/fix_round11.py).
 
+### 1.8 Deep links and source checks (15 Dec 2026)
+Offered the review's fifth suggestion next, David replied:
+> "Yes, item 5"
+
+Item 5 was: deep-link every figure to the page that contains it, and have a person spot-check the rows in finding 24 first. What Claude did:
+- **A second AI check.** Three Claude agents looked for each figure in finding 24 on its source and quoted the wording. Every figure was found, though some only through search excerpts.
+- **Rows can cite several sources.** A row now links each figure to its own page (Meta charities, Benchmarks and Discount evidence tabs, and the example notes).
+- **Wording corrected where the check showed it was loose.**
+  - The Giving What We Can multipliers each name their evaluation (30× is the best guess; 9× is the conservative figure).
+  - Five-year retention is "about 30%" in the 2023–24 evaluation; the 2025 evaluation says about 25% and still falling.
+  - One for the World's 44% is derived from its report rather than stated, and its $4,363 figure rests on two pledges.
+  - The 45.7% cage-free share is for June 2025 and comes from a separate Humane League article.
+  - The CGD 0.3 SD figure now links to the working paper page, with the authors' own caveat.
+  - Grant sizes are now averages for named periods, one source per funder.
+- **The GiveWell row is now tagged *snippet*.** GiveWell's pages return a bot check to scripts, so its figures rest on search excerpts.
+- **Not done: a person's check.** Item 5 asks for one. The rows to open by hand are listed in [SPOTCHECK_item5.md](SPOTCHECK_item5.md), GiveWell first.
+
+Edit script: [tools/edit_rounds/fix_round12.py](../tools/edit_rounds/fix_round12.py).
+
 ## 2. What the AI did
 
 - **Model and tool.** Claude Opus 5.5 in Claude Code (Anthropic), working in this repository. It wrote all page code, calculators, the spreadsheet template ([tools/make_xlsx.py](../tools/make_xlsx.py)) and wording, and chose the example numbers.
@@ -119,6 +138,7 @@ Edit script: [tools/edit_rounds/fix_round11.py](../tools/edit_rounds/fix_round11
 | `index.html` | The whole site (static HTML and JavaScript) |
 | `grantmaking_templates.xlsx` | Spreadsheet template, built by `tools/make_xlsx.py` |
 | `provenance/PROVENANCE.md` | This file |
+| `provenance/SPOTCHECK_item5.md` | Figures awaiting a check by a person, with where each sits on its source |
 | `provenance/hypothesis_threads.md` / `.json` | David's page comments and Claude's replies |
 | `provenance/research_notes/` | Research agents' notes with sources |
 | `provenance/REVIEW_fable.md` | Review by a second AI model (Claude Fable 5.2), 10 Dec 2026 |

@@ -96,6 +96,7 @@ Not opened (consistent with what I know of them, but unverified here): Open Scie
 4. **Use one life-years convention** in any DALY or common-unit conversion and state it; drop or qualify the $100 comparison (finding 8).
    *Status, added 15 Dec 2026 by Claude Opus 5.5: done. GiveWell's moral weights (116 ÷ 2.3) imply about 50 healthy years per child death, which resolves the gap this finding inferred. See PROVENANCE.md §1.7.*
 5. **Deep-link every figure to the page that contains it**, and have a person spot-check the rows in finding 24 first.
+   *Status, added 15 Dec 2026 by Claude Opus 5.5: deep links done for the finding-24 rows after a second AI check, which found each figure and tightened some wording. The person's check is still to do: see SPOTCHECK_item5.md and PROVENANCE.md §1.8.*
 6. **Add duration or persistence, and leverage, as inputs**, and list what is not modelled (finding 16).
 7. **Benchmarks as ranges, with average against marginal stated**; say that the teacher-coaching result is driven by the assumed cost (findings 11, 15).
 8. **A three-point Monte Carlo input** generated from the selected example, so the two tabs agree (findings 5, 26).

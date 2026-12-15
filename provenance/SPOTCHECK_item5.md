@@ -1,0 +1,21 @@
+# Figures to spot-check by hand (review item 5, 15 Dec 2026)
+
+The review by Claude Fable 5.2 (finding 24) listed figures it could not find on the page they linked to. On 15 Dec 2026, three Claude agents (Claude Opus 5.5) looked for each figure's source and quoted the wording they found. The page now links each figure to that source. **No person has checked these yet.** Tick each row once you have opened the link and seen the figure.
+
+| Done | Where on the page | Figure | Link | Where on that page | AI check notes |
+|---|---|---|---|---|---|
+| [ ] | Meta charities, GWWC row | 7× for 2025, $16M for $2.3M | https://www.givingwhatwecan.org/impact/2025-impact-evaluation | summary | Full report gives 7.1× and $16.1M |
+| [ ] | Meta charities, GWWC row | 6× for 2023–24 | https://www.givingwhatwecan.org/impact/2023-2024-impact-evaluation | summary | Matches |
+| [ ] | Meta charities, GWWC row | 30× for 2020–22 (9× conservative) | https://www.givingwhatwecan.org/impact/2020-2022-impact-evaluation#key-results | Key results | Page also gives 9× as the conservative estimate, now shown |
+| [ ] | Pledge example; retention tooltip; Evidence tab | About 30% still recording donations after 5 years | https://www.givingwhatwecan.org/impact/2023-2024-impact-evaluation | executive summary; full report "Value of a new 10% Pledge", Component 2 ("25–30%") | The 2025 report revises it to about 25% and still falling; the page now says so |
+| [ ] | Pledge example | $105k lifetime, 70% high-impact, $46k at 3.5%, $15.1k per pledge | 2025 full report (Google Doc linked from the 2025 evaluation page), section "Average GWWC-attributable 10% Pledge value" | — | All from the 2025 report, not 2023–24 |
+| [ ] | Pledge example | One for the World $628 / $4,363 per pledge; 44% counterfactual | https://1fortheworld.org/api/media/file/Impact-Report-2024.pdf | pp. 18 and 22 | Cost per pledge by channel; $4,363 rests on 2 pledges; 44% is derived ($575,956 of $1,303,670), not stated |
+| [ ] | Benchmarks, cage-free row | 92% of pledges due by 2024 or earlier fulfilled | https://thehumaneleague.org/article/2025-cage-free-fulfillment-report | opening paragraph | Global figure |
+| [ ] | Benchmarks, cage-free row | 45.7% of US hens cage-free, June 2025 | https://thehumaneleague.org/article/45-percent-cage-free-in-the-us | opening; table "2025 (June)" | THL cites USDA AMS Egg Markets Overview, 27 Jun 2025 (PDF not opened). Other USDA figures use different bases (e.g. non-organic only) |
+| [ ] | Teacher example | USAID structured pedagogy about 0.3 SD for about $200 per pupil | https://www.cgdev.org/sites/default/files/WP668-USAID%20reading%20evals-LJ-1a.pdf | PDF p. 29 (printed 27) and p. 30 (printed 28) | Authors call SD units for reading fluency "somewhat dubious"; weighted by project size, cost is $34 per pupil (PDF p. 40) |
+| [ ] | Benchmarks, GiveWell row | Bar 6× as of May 2026; 8× in Nov 2025 version; $2.15/day benchmark; GiveDirectly 3–4× | givewell.org cost-effectiveness models page; GiveWell blog 23 Jul 2026; GiveDirectly Nov 2024 report | — | **GiveWell pages could not be fetched by script**; these rest on search excerpts, so the row is now tagged *snippet*. Highest priority to open by hand |
+| [ ] | Benchmarks, grant sizes row | Meta Charity Funders about $36k and $66k | EA Forum round 3 and spring 2025 posts | — | Averages worked out from totals ($362,893 / 10; ~$530k / 8). Forum rate-limited; quotes from search index |
+| [ ] | Benchmarks, grant sizes row | EA Infrastructure Fund about $35k (2024) and $70k (2025) | EA Forum "Marginal funding at EAIF" | — | 40 grants $1.4M (2024); 34 grants $2.4M (2025 to mid-year). Search index |
+| [ ] | Benchmarks, grant sizes row | EA Animal Welfare Fund about $100k | https://funds.effectivealtruism.org/payouts/april-to-june-2025-animal-welfare-fund-grants | totals | 13 grants, $1,351,867; 2024 averaged about $73k |
+| [ ] | Benchmarks, grant sizes row; Meta charities | Ambitious Impact seed $150–190k | https://www.ambitiousimpact.com/ | home page | "Last year, they ranged from $150-190k" |
+| [ ] | Benchmarks, grant sizes row | Coefficient Giving aid policy about $0.5M | https://coefficientgiving.org/funds/global-aid-policy/ | — | Site refused fetch. Search index shows "70+ grants" and "$40+ million"; the aid-policy row on the page says 80+. Check which is current |
