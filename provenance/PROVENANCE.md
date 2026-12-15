@@ -79,6 +79,19 @@ What Claude did, and the choices it made:
 
 Edit scripts: [fix_round10.py](../tools/edit_rounds/fix_round10.py) and [fix_round10b.py](../tools/edit_rounds/fix_round10b.py), plus small edits in the same commit.
 
+### 1.7 One life-years convention (15 Dec 2026)
+Offered the review's fourth suggestion next, David replied:
+> "Yes, item 4"
+
+Item 4 was: use one life-years convention in any DALY or common-unit conversion, state it, and drop or qualify the comparison with Coefficient Giving's $100 per healthy life-year (finding 8). What Claude did:
+- **Stated the convention.** The examples count a young child's death averted as 28.5 DALYs (65 years discounted at 3%). The note on common units, the DALY row's tooltip and the "$ per DALY" tooltip now say so.
+- **Found the gap behind finding 8.** Two GiveWell moral weights already on the Benchmarks tab (*read* tags): an under-5 death is worth 116 units, and a year lived with disability averted is worth 2.3. Together they imply about 50 healthy years per child death (116 ÷ 2.3). Coefficient's $100 bar is in GiveWell's units, so it is comparable only on that count.
+- **Added a figure.** For examples whose outcome is a child's death, the readout now also shows the cost per healthy year on GiveWell's count: SMS about $93, bednets about $106. A $5,500 top charity comes to about $110. That removes the apparent paradox Fable flagged: about $190 per DALY at 28.5 seemed to fail a bar that GiveWell's own 6× bar exceeds.
+- **Qualified the Benchmarks row** for Coefficient Giving in the same way.
+- **Did not verify one claim.** A search summary said Coefficient Giving (then Open Philanthropy) aligned its count of DALYs per death with GiveWell's moral weights, at about 51 years. Claude could not open the source: the Forum rate-limited, Coefficient's site refused the fetch, and an archive fetch was not permitted. The page therefore uses only the 116 ÷ 2.3 figures.
+
+Edit script: [tools/edit_rounds/fix_round11.py](../tools/edit_rounds/fix_round11.py).
+
 ## 2. What the AI did
 
 - **Model and tool.** Claude Opus 5.5 in Claude Code (Anthropic), working in this repository. It wrote all page code, calculators, the spreadsheet template ([tools/make_xlsx.py](../tools/make_xlsx.py)) and wording, and chose the example numbers.
