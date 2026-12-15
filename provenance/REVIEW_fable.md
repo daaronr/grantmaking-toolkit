@@ -100,6 +100,7 @@ Not opened (consistent with what I know of them, but unverified here): Open Scie
 6. **Add duration or persistence, and leverage, as inputs**, and list what is not modelled (finding 16).
    *Status, added 15 Dec 2026 by Claude Opus 5.5: done. Both rows are neutral by default; leverage is modelled as funging in reverse. See PROVENANCE.md §1.9.*
 7. **Benchmarks as ranges, with average against marginal stated**; say that the teacher-coaching result is driven by the assumed cost (findings 11, 15).
+   *Status, added 15 Dec 2026 by Claude Opus 5.5: done. The $5,500 base is kept as a rough marginal figure, with $3,500 as the strict end; see PROVENANCE.md §1.10.*
 8. **A three-point Monte Carlo input** generated from the selected example, so the two tabs agree (findings 5, 26).
 9. **Weighted factors: report the smallest weight change that flips the winner**, per rival (finding 19).
 10. **Tidy the provenance tab** (finding 28) and make the header match it; save inputs across reloads (finding 27).

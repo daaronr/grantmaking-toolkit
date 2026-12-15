@@ -56,7 +56,7 @@ rows = [
     ("Value of their freed money (x benchmark)", 0.3, 0.5, 0.7, "What the other funder does with the money you free, per dollar, relative to the benchmark (1 = as good as the benchmark); converted into this outcome at the benchmark rate; also values what leveraged money would otherwise do"),
     ("Leverage: others' money pulled in (x your grant)", 0, 0, 0, "Crowding in: other funders' money added because of your grant, per $1 of yours. Net of what it would otherwise do"),
     ("DALYs per outcome (0 to skip)", 28.5, 28.5, 28.5, "e.g. 65 life-years at 3% = 28.5"),
-    ("Benchmark cost per outcome ($)", 5500, 5500, 5500, "e.g. ~$5,500 per life (AMF, GiveWell 2022-24 average)"),
+    ("Benchmark cost per outcome ($)", 3500, 5500, 5500, "A range: strictest plausible alternative / best guess at the margin / most lenient. GiveWell top charities averaged $3,500-5,500 per life (2022-24); a marginal dollar today probably does less. Freed and leveraged money are converted at the base value"),
 ]
 for i, r in enumerate(rows, 2):
     ws.cell(row=i, column=1, value=r[0])
@@ -65,7 +65,7 @@ for i, r in enumerate(rows, 2):
     ws.cell(row=i, column=5, value=r[4])
 res = [
     ("Raw outcomes", "={c}4*{c}5"),
-    ("Counterfactual outcomes", "={c}4*{c}5*{c}6*{c}7*{c}8*{c}9*(1-{c}10)*(1-{c}11+{c}13)+IF({c}15>0,({c}11-{c}13)*{c}3*{c}12/{c}15,0)"),
+    ("Counterfactual outcomes", "={c}4*{c}5*{c}6*{c}7*{c}8*{c}9*(1-{c}10)*(1-{c}11+{c}13)+IF($C$15>0,({c}11-{c}13)*{c}3*{c}12/$C$15,0)"),
     ("Cost per outcome ($)", "={c}3/{c}18"),
     ("DALYs", "={c}18*{c}14"),
     ("Cost per DALY ($)", "=IF({c}20>0,{c}3/{c}20,\"n/a\")"),

@@ -133,6 +133,33 @@ Item 6 was: add duration or persistence, and leverage, as inputs, and list what 
 
 Edit scripts: [tools/edit_rounds/fix_round13.py](../tools/edit_rounds/fix_round13.py), [fix_round13b.py](../tools/edit_rounds/fix_round13b.py).
 
+### 1.10 Benchmarks as ranges; what drives the teacher example (15 Dec 2026)
+Offered the review's seventh suggestion next, David replied:
+> "Yes, item 7"
+
+Item 7 was: benchmarks as ranges, with average against marginal stated, and say that the teacher-coaching result is driven by the assumed cost (findings 11, 15). What Claude did:
+- **The benchmark row holds a range.** Its three columns are the strictest plausible alternative (the cheapest cost per outcome), the best guess of what the money would do at the margin, and the most lenient. Base values are unchanged, so no base result or simulated figure changes. The readout adds "Against the benchmark range": the base case against both ends.
+- **Ranges chosen** (the reasoning is in each example's note):
+
+  | Example | Benchmark range (strictest / base / most lenient) | Basis |
+  |---|---|---|
+  | Deaths (SMS, bednets, advocacy) | $3,500 / $5,500 / $5,500 | GiveWell's 2022–24 top-charity averages run $3,500–5,500. These are averages; a marginal dollar today probably does less, since GiveWell lowered its bar from 8× to 6× (a *snippet*-tagged row). So the base keeps $5,500, the dearest average, and the strict end uses $3,500. |
+  | Teacher coaching | $113 / $670 / $670 | $113 pairs USAID's size-weighted cost of about $34 per pupil with the same 0.3 SD. That pairing is the page's assumption, so it is added to the spot-check list. |
+  | Cage-free | $0.0083 / $0.10 / $0.10 | The ends of Šimčikas's 9.6–120 per dollar |
+  | Pledges | $0.14 / $0.40 / $0.67 | GWWC's 7× average, then 2.5× and 1.5× |
+  | Fish | one weak figure | Unchanged |
+
+- **Effect on the verdicts:** SMS goes from 1.35× worse to 1.17× better than the benchmark across its range; cage-free from 7.2× worse to 1.7× better.
+- **One fix along the way.** At first, freed money was converted at each column's own benchmark. That made the pessimistic bound *less* pessimistic (SMS $33,694 → $27,845), because a cheaper benchmark makes the other funder's money worth more. Conversion now uses the base benchmark in every column, so the bounds are back to their earlier values.
+- **Average against marginal** is explained under "How the calculation works", in the benchmark row's tooltip and in the Benchmarks tab's intro.
+- **Teacher coaching note** now says:
+  - The result rests mostly on cost: the kept effect (about 0.06 SD per pupil) is a fifth of the benchmark's, and the programme wins only because it is assumed to be about 22 times cheaper.
+  - It breaks even at about $37 per pupil, and at $200 per pupil it is about 4 times worse.
+  - Summing pupil-SDs across pupils is a strong assumption, and the benchmark makes it too.
+- **Spreadsheet template** follows: the SMS benchmark range is 3,500 / 5,500 / 5,500, and freed money is converted at the base value.
+
+Edit scripts: [tools/edit_rounds/fix_round14.py](../tools/edit_rounds/fix_round14.py), [fix_round14b.py](../tools/edit_rounds/fix_round14b.py).
+
 ## 2. What the AI did
 
 - **Model and tool.** Claude Opus 5.5 in Claude Code (Anthropic), working in this repository. It wrote all page code, calculators, the spreadsheet template ([tools/make_xlsx.py](../tools/make_xlsx.py)) and wording, and chose the example numbers.
