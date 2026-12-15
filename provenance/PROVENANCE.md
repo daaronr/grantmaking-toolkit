@@ -60,6 +60,25 @@ Item 1 was: say what "base", "pessimistic" and "optimistic" mean, and report the
 
 Edit script: [tools/edit_rounds/fix_round9.py](../tools/edit_rounds/fix_round9.py), plus small wording edits in the same commit.
 
+### 1.6 Freed money, ranges, formatting (15 Dec 2026)
+David asked:
+> "Do item 3 and [run one pass over the Hypothes.is comments] just once"
+
+Item 3 of the review's section 5 was: value the other funder's freed money against the benchmark, not the programme (finding 12). His two new comments on the page (full text in [hypothesis_threads.md](hypothesis_threads.md)):
+> On "Optimistic bound": "every input at 95% is NOT a good 95th percentile -- OK this is already caveated [. If these are uncorrelated (or negatively correlated), this is way too optimistic (similar for pessimistic bound).] Add a version of the 5% and 95% with the a reasonable statistical approach here, using uncorrelated as a benchmark, but note that we should an even more appropriate approach allowing correlation and 'underlying factors/vectors' in a consistent, evidenced way"
+
+> On the SMS example's notes: "these paragraphs need better formatting"
+
+What Claude did, and the choices it made:
+- **Freed money.** It is now valued per dollar relative to the benchmark and converted into the programme's outcome at the benchmark's cost per outcome: outcomes × (1 − covered) + covered × cost × value ÷ benchmark. The readout says how many outcome-equivalents that adds. Because the credit is now added rather than multiplied, the simulation draws the two funging inputs separately. The Monte Carlo tab, which only multiplies, takes funging as a fixed base-case ratio and says so.
+- **Consequences for the examples.** When a programme is far worse than the benchmark, funging can now add outcomes. That is the point of finding 12, but it needed per-example values:
+  - Bednets: freed money set at 0.4× the benchmark. That gives a net −33% in the base case, against GiveWell's −32%. The base case moves from about $5,200 to $5,400 per under-5 death.
+  - Fish: freed money set at 0.01× the benchmark, because that benchmark is weak and about 80× better than the programme. Without this the pessimistic column came out cheaper than the base case.
+- **Ranges (David's comment).** Under the result there is now a table of the 5th percentile, median, 95th percentile and cost per expected outcome. It has three rows: inputs independent (the benchmark case, as he asked), correlation 0.3, and all inputs at once (the bounds). Beneath it is a note that a better model would build correlation from shared underlying factors with evidenced effects. The headline cost per expected outcome now uses independent inputs.
+- **Formatting (David's comment).** Every example's notes now render as a short intro plus one bullet per labelled point. The advocacy note gained labels so it formats like the others.
+
+Edit scripts: [fix_round10.py](../tools/edit_rounds/fix_round10.py) and [fix_round10b.py](../tools/edit_rounds/fix_round10b.py), plus small edits in the same commit.
+
 ## 2. What the AI did
 
 - **Model and tool.** Claude Opus 5.5 in Claude Code (Anthropic), working in this repository. It wrote all page code, calculators, the spreadsheet template ([tools/make_xlsx.py](../tools/make_xlsx.py)) and wording, and chose the example numbers.

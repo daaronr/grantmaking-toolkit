@@ -92,6 +92,7 @@ Not opened (consistent with what I know of them, but unverified here): Open Scie
    *Status, added 13 Dec 2026 by Claude Opus 5.5 (not part of the review): done, along with findings 5 and 26. See PROVENANCE.md §1.5. Item 2 below was done on 10 Dec (commits `15aef5e` and `e21ef5d`), and so was the meta-charities half of item 3.*
 2. **Remove the double discounts**: decide the credit-share convention and fix the advocacy example; fix or explain "would happen anyway" in the teacher-coaching example (findings 9, 10).
 3. **Define the value of freed money against the benchmark**, not the programme, and add it to the Meta charities calculator (findings 12, 13).
+   *Status, added 15 Dec 2026 by Claude Opus 5.5: done. See PROVENANCE.md §1.6.*
 4. **Use one life-years convention** in any DALY or common-unit conversion and state it; drop or qualify the $100 comparison (finding 8).
 5. **Deep-link every figure to the page that contains it**, and have a person spot-check the rows in finding 24 first.
 6. **Add duration or persistence, and leverage, as inputs**, and list what is not modelled (finding 16).

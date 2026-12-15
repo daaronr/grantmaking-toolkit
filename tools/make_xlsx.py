@@ -52,7 +52,7 @@ rows = [
     ("Implementation, adherence (kept)", 0.9, 1, 1, ""),
     ("Would happen anyway (removed)", 0.1, 0, 0, "Already counted in the trial's control group"),
     ("Another funder would cover (removed)", 0.2, 0, 0, "Funging: share of your grant another funder would otherwise have paid"),
-    ("Value of their freed money (vs this programme)", 0.3, 0.5, 0.7, "What the other funder does with the money you free, relative to this programme"),
+    ("Value of their freed money (x benchmark)", 0.3, 0.5, 0.7, "What the other funder does with the money you free, per dollar, relative to the benchmark (1 = as good as the benchmark); converted into this outcome at the benchmark rate"),
     ("DALYs per outcome (0 to skip)", 28.5, 28.5, 28.5, "e.g. 65 life-years at 3% = 28.5"),
     ("Benchmark cost per outcome ($)", 5500, 5500, 5500, "e.g. ~$5,500 per life (AMF, GiveWell 2022-24 average)"),
 ]
@@ -63,7 +63,7 @@ for i, r in enumerate(rows, 2):
     ws.cell(row=i, column=5, value=r[4])
 res = [
     ("Raw outcomes", "={c}4*{c}5"),
-    ("Counterfactual outcomes", "={c}4*{c}5*{c}6*{c}7*{c}8*(1-{c}9)*((1-{c}10)+{c}10*{c}11)"),
+    ("Counterfactual outcomes", "={c}4*{c}5*{c}6*{c}7*{c}8*(1-{c}9)*(1-{c}10)+IF({c}13>0,{c}10*{c}3*{c}11/{c}13,0)"),
     ("Cost per outcome ($)", "={c}3/{c}16"),
     ("DALYs", "={c}16*{c}12"),
     ("Cost per DALY ($)", "=IF({c}18>0,{c}3/{c}18,\"n/a\")"),
