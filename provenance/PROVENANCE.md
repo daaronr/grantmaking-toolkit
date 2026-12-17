@@ -160,6 +160,17 @@ Item 7 was: benchmarks as ranges, with average against marginal stated, and say 
 
 Edit scripts: [tools/edit_rounds/fix_round14.py](../tools/edit_rounds/fix_round14.py), [fix_round14b.py](../tools/edit_rounds/fix_round14b.py).
 
+### 1.11 The two simulation tabs agree (17 Dec 2026)
+Offered the review's eighth suggestion next, David replied:
+> "Yes, item 8"
+
+Item 8 was: a three-point Monte Carlo input generated from the selected example, so the two tabs agree (findings 5, 26). The three-point input and the example-based default rows were done on 13 Dec (§1.5). What was left, and what Claude did:
+- **The gap.** The Monte Carlo tab only multiplies factors, so it took funging as a fixed base-case ratio. The cost-effectiveness tab draws funging as uncertain. So for any example with funging in any column (all seven, through their pessimistic columns), the two tabs gave different simulated figures.
+- **The fix.** The Monte Carlo tab now has its own "Funging and leverage (added, not multiplied)" rows: share covered, value of their freed money, and leverage, each with a 5th percentile, median and 95th percentile. They are drawn exactly as on the cost-effectiveness tab, through the same simulation code. Loading an example fills them, and the fixed ratio row is gone.
+- **Check.** For all seven examples, at correlation 0 and 0.3, the Monte Carlo tab now gives the same 5th percentile, median, 95th percentile and cost per expected outcome as the range table on the cost-effectiveness tab.
+
+Edit script: [tools/edit_rounds/fix_round15.py](../tools/edit_rounds/fix_round15.py).
+
 ## 2. What the AI did
 
 - **Model and tool.** Claude Opus 5.5 in Claude Code (Anthropic), working in this repository. It wrote all page code, calculators, the spreadsheet template ([tools/make_xlsx.py](../tools/make_xlsx.py)) and wording, and chose the example numbers.
